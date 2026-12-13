@@ -22,8 +22,14 @@ target_include_directories(glad PUBLIC src/glad/include)
 # Find OpenGL (system library)
 find_package(OpenGL REQUIRED)
 
-# Create executable
-add_executable(GameEngine src/main.cpp)
+# Create executable with Engine sources
+add_executable(GameEngine
+    src/main.cpp
+    src/Engine/Window.cpp
+)
+
+# Include Engine headers
+target_include_directories(GameEngine PUBLIC include)
 
 # Link libraries
 target_link_libraries(GameEngine PRIVATE

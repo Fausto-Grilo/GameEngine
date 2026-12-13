@@ -3,6 +3,7 @@
         {
             "name": "Windows",
             "includePath": [
+                "${workspaceFolder}/include",
                 "${workspaceFolder}/src",
                 "${workspaceFolder}/src/glad/include",
                 "${workspaceFolder}/build/_deps/glfw-src/include",
