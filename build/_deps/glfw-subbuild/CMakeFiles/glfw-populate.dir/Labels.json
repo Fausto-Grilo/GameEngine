@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/glfw-populate"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/db8c27011edc3b2d94c58b4cf478afc5/glfw-populate.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/7579a238d5a5f710830619a93b5af9f0/glfw-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-subbuild/CMakeFiles/f19c7b5be410b56704c002578c4fa8df/glfw-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"glfw-populate"
+		],
+		"name" : "glfw-populate"
+	}
+}

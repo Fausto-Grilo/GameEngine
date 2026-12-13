@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\CMakeFiles\6fe92b69f93d18fb4b8c9799bc2a387c\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{8F634BA6-9F35-3E7F-95E2-A8C9CF780C24}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

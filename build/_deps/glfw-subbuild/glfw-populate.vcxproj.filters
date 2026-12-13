@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\f19c7b5be410b56704c002578c4fa8df\glfw-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\7579a238d5a5f710830619a93b5af9f0\glfw-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\db8c27011edc3b2d94c58b4cf478afc5\glfw-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glfw-subbuild\CMakeFiles\glfw-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D3D3FF38-3A92-3D29-B62C-FFFA8647806F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

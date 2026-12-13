@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.16)
+project(GameEngine LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Use FetchContent for GLFW (works cross-platform)
+include(FetchContent)
+
+# GLFW
+FetchContent_Declare(
+    glfw
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG        3.4
+)
+FetchContent_MakeAvailable(glfw)
+
+# GLAD - use local generated files
+add_library(glad STATIC src/glad/src/glad.c)
+target_include_directories(glad PUBLIC src/glad/include)
+
+# Find OpenGL (system library)
+find_package(OpenGL REQUIRED)
+
+# Create executable
+add_executable(GameEngine src/main.cpp)
+
+# Link libraries
+target_link_libraries(GameEngine PRIVATE
+    glfw
+    glad
+    OpenGL::GL
+)
+
+# Windows-specific: link opengl32
+if(WIN32)
+    target_link_libraries(GameEngine PRIVATE opengl32)
+endif()
+
+# Set output directory for easier debugging
+set_target_properties(GameEngine PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
+)

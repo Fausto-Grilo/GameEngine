@@ -1,0 +1,10 @@
+^C:\USERS\FAUST\DESKTOP\EU\APRENDER\GAMEENGINE\BUILD\CMAKEFILES\28E1471E5DF1580B57728B66A1B90315\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/faust/Desktop/Eu/Aprender/GameEngine -BC:/Users/faust/Desktop/Eu/Aprender/GameEngine/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/GameEngine.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

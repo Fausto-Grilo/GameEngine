@@ -1,0 +1,2433 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineSystem.cmake:220 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.26300 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:541 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:583 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 17.14.18+a338add32 for .NET Framework
+      Build started 13/12/2026 12:55:17.
+      
+      Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      VcpkgTripletSelection:
+        Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+        Using normalized configuration "Release"
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib "C:\\vcpkg\\installed\\x64-windows\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdCXX\\CompilerIdCXX.exe
+      AppLocalFromInstalled:
+        "C:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdCXX\\CompilerIdCXX.exe" --installed-bin-dir="C:\\vcpkg\\installed\\x64-windows\\bin" --tlog-file="Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.write.1u.tlog" --copied-files-log="Debug\\vcpkg.applocal.log"
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
+      Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:01.23
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/4.5.1/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:64 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:64 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:105 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link"
+      - "C:/Program Files/PlasticSCM5/server/lld-link.com"
+      - "C:/Program Files/PlasticSCM5/server/lld-link.exe"
+      - "C:/Program Files/PlasticSCM5/server/lld-link"
+      - "C:/Program Files/PlasticSCM5/client/lld-link.com"
+      - "C:/Program Files/PlasticSCM5/client/lld-link.exe"
+      - "C:/Program Files/PlasticSCM5/client/lld-link"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/Tailscale/lld-link.com"
+      - "C:/Program Files/Tailscale/lld-link.exe"
+      - "C:/Program Files/Tailscale/lld-link"
+      - "C:/Program Files/WSL/lld-link.com"
+      - "C:/Program Files/WSL/lld-link.exe"
+      - "C:/Program Files/WSL/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/faust/.local/bin/lld-link.com"
+      - "C:/Users/faust/.local/bin/lld-link.exe"
+      - "C:/Users/faust/.local/bin/lld-link"
+      - "C:/Users/faust/anaconda3/lld-link.com"
+      - "C:/Users/faust/anaconda3/lld-link.exe"
+      - "C:/Users/faust/anaconda3/lld-link"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link.com"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/faust/.dotnet/tools/lld-link.com"
+      - "C:/Users/faust/.dotnet/tools/lld-link.exe"
+      - "C:/Users/faust/.dotnet/tools/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link"
+      - "C:/msys64/mingw64/bin/lld-link.com"
+      - "C:/msys64/mingw64/bin/lld-link.exe"
+      - "C:/msys64/mingw64/bin/lld-link"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.com"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.exe"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt"
+      - "C:/VulkanSDK/1.4.363.1/Bin/mt.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/mt.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/mt"
+      - "C:/Program Files/PlasticSCM5/server/mt.com"
+      - "C:/Program Files/PlasticSCM5/server/mt.exe"
+      - "C:/Program Files/PlasticSCM5/server/mt"
+      - "C:/Program Files/PlasticSCM5/client/mt.com"
+      - "C:/Program Files/PlasticSCM5/client/mt.exe"
+      - "C:/Program Files/PlasticSCM5/client/mt"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/mt.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/mt.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/mt.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/mt.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt"
+      - "C:/Program Files/nodejs/mt.com"
+      - "C:/Program Files/nodejs/mt.exe"
+      - "C:/Program Files/nodejs/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Program Files/Tailscale/mt.com"
+      - "C:/Program Files/Tailscale/mt.exe"
+      - "C:/Program Files/Tailscale/mt"
+      - "C:/Program Files/WSL/mt.com"
+      - "C:/Program Files/WSL/mt.exe"
+      - "C:/Program Files/WSL/mt"
+      - "C:/Program Files/CMake/bin/mt.com"
+      - "C:/Program Files/CMake/bin/mt.exe"
+      - "C:/Program Files/CMake/bin/mt"
+      - "C:/Users/faust/.local/bin/mt.com"
+      - "C:/Users/faust/.local/bin/mt.exe"
+      - "C:/Users/faust/.local/bin/mt"
+      - "C:/Users/faust/anaconda3/mt.com"
+      - "C:/Users/faust/anaconda3/mt.exe"
+      - "C:/Users/faust/anaconda3/mt"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/mt.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/mt.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/mt"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/mt.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/mt.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/mt"
+      - "C:/Users/faust/anaconda3/Library/bin/mt.com"
+      - "C:/Users/faust/anaconda3/Library/bin/mt.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/mt"
+      - "C:/Users/faust/anaconda3/Scripts/mt.com"
+      - "C:/Users/faust/anaconda3/Scripts/mt.exe"
+      - "C:/Users/faust/anaconda3/Scripts/mt"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/mt.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/mt.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/mt"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Users/faust/.dotnet/tools/mt.com"
+      - "C:/Users/faust/.dotnet/tools/mt.exe"
+      - "C:/Users/faust/.dotnet/tools/mt"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/faust/AppData/Roaming/npm/mt.com"
+      - "C:/Users/faust/AppData/Roaming/npm/mt.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/mt"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/mt.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/mt.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/mt"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt"
+      - "C:/msys64/mingw64/bin/mt.com"
+      - "C:/msys64/mingw64/bin/mt.exe"
+      - "C:/msys64/mingw64/bin/mt"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.com"
+    found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Platform/Windows-MSVC.cmake:596 (enable_language)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Platform/Windows-MSVC.cmake:569 (__windows_compiler_msvc_enable_rc)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Platform/Windows-MSVC-CXX.cmake:6 (__windows_compiler_msvc)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeCXXInformation.cmake:48 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "rc"
+    candidate_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/GameEngine/bin/"
+      - "C:/Program Files (x86)/GameEngine/sbin/"
+      - "C:/Program Files (x86)/GameEngine/"
+    searched_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/rc.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/rc.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/rc"
+      - "C:/Program Files/PlasticSCM5/server/rc.com"
+      - "C:/Program Files/PlasticSCM5/server/rc.exe"
+      - "C:/Program Files/PlasticSCM5/server/rc"
+      - "C:/Program Files/PlasticSCM5/client/rc.com"
+      - "C:/Program Files/PlasticSCM5/client/rc.exe"
+      - "C:/Program Files/PlasticSCM5/client/rc"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/rc.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/rc.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/rc"
+      - "C:/Windows/System32/rc.com"
+      - "C:/Windows/System32/rc.exe"
+      - "C:/Windows/System32/rc"
+      - "C:/Windows/rc.com"
+      - "C:/Windows/rc.exe"
+      - "C:/Windows/rc"
+      - "C:/Windows/System32/wbem/rc.com"
+      - "C:/Windows/System32/wbem/rc.exe"
+      - "C:/Windows/System32/wbem/rc"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc"
+      - "C:/Windows/System32/OpenSSH/rc.com"
+      - "C:/Windows/System32/OpenSSH/rc.exe"
+      - "C:/Windows/System32/OpenSSH/rc"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/rc"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/rc.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/rc.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/rc"
+      - "C:/Program Files/dotnet/rc.com"
+      - "C:/Program Files/dotnet/rc.exe"
+      - "C:/Program Files/dotnet/rc"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc"
+      - "C:/Program Files/nodejs/rc.com"
+      - "C:/Program Files/nodejs/rc.exe"
+      - "C:/Program Files/nodejs/rc"
+      - "C:/Program Files/Git/cmd/rc.com"
+      - "C:/Program Files/Git/cmd/rc.exe"
+      - "C:/Program Files/Git/cmd/rc"
+      - "C:/Program Files/Tailscale/rc.com"
+      - "C:/Program Files/Tailscale/rc.exe"
+      - "C:/Program Files/Tailscale/rc"
+      - "C:/Program Files/WSL/rc.com"
+      - "C:/Program Files/WSL/rc.exe"
+      - "C:/Program Files/WSL/rc"
+      - "C:/Program Files/CMake/bin/rc.com"
+      - "C:/Program Files/CMake/bin/rc.exe"
+      - "C:/Program Files/CMake/bin/rc"
+      - "C:/Users/faust/.local/bin/rc.com"
+      - "C:/Users/faust/.local/bin/rc.exe"
+      - "C:/Users/faust/.local/bin/rc"
+      - "C:/Users/faust/anaconda3/rc.com"
+      - "C:/Users/faust/anaconda3/rc.exe"
+      - "C:/Users/faust/anaconda3/rc"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/rc.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/rc.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/rc"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/rc.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/rc.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/rc"
+      - "C:/Users/faust/anaconda3/Library/bin/rc.com"
+      - "C:/Users/faust/anaconda3/Library/bin/rc.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/rc"
+      - "C:/Users/faust/anaconda3/Scripts/rc.com"
+      - "C:/Users/faust/anaconda3/Scripts/rc.exe"
+      - "C:/Users/faust/anaconda3/Scripts/rc"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/rc.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/rc.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/rc"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/rc"
+      - "C:/Users/faust/.dotnet/tools/rc.com"
+      - "C:/Users/faust/.dotnet/tools/rc.exe"
+      - "C:/Users/faust/.dotnet/tools/rc"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/rc.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/rc.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/rc"
+      - "C:/Users/faust/AppData/Roaming/npm/rc.com"
+      - "C:/Users/faust/AppData/Roaming/npm/rc.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/rc"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/rc.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/rc.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/rc"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc"
+      - "C:/msys64/mingw64/bin/rc.com"
+      - "C:/msys64/mingw64/bin/rc.exe"
+      - "C:/msys64/mingw64/bin/rc"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc"
+      - "C:/Program Files/bin/rc.com"
+      - "C:/Program Files/bin/rc.exe"
+      - "C:/Program Files/bin/rc"
+      - "C:/Program Files/sbin/rc.com"
+      - "C:/Program Files/sbin/rc.exe"
+      - "C:/Program Files/sbin/rc"
+      - "C:/Program Files/rc.com"
+      - "C:/Program Files/rc.exe"
+      - "C:/Program Files/rc"
+      - "C:/Program Files (x86)/bin/rc.com"
+      - "C:/Program Files (x86)/bin/rc.exe"
+      - "C:/Program Files (x86)/bin/rc"
+      - "C:/Program Files (x86)/sbin/rc.com"
+      - "C:/Program Files (x86)/sbin/rc.exe"
+      - "C:/Program Files (x86)/sbin/rc"
+      - "C:/Program Files (x86)/rc.com"
+      - "C:/Program Files (x86)/rc.exe"
+      - "C:/Program Files (x86)/rc"
+      - "C:/Program Files/CMake/bin/rc.com"
+      - "C:/Program Files/CMake/bin/rc.exe"
+      - "C:/Program Files/CMake/bin/rc"
+      - "C:/Program Files/CMake/sbin/rc.com"
+      - "C:/Program Files/CMake/sbin/rc.exe"
+      - "C:/Program Files/CMake/sbin/rc"
+      - "C:/Program Files/CMake/rc.com"
+      - "C:/Program Files/CMake/rc.exe"
+      - "C:/Program Files/CMake/rc"
+      - "C:/Program Files (x86)/GameEngine/bin/rc.com"
+      - "C:/Program Files (x86)/GameEngine/bin/rc.exe"
+      - "C:/Program Files (x86)/GameEngine/bin/rc"
+      - "C:/Program Files (x86)/GameEngine/sbin/rc.com"
+      - "C:/Program Files (x86)/GameEngine/sbin/rc.exe"
+      - "C:/Program Files (x86)/GameEngine/sbin/rc"
+      - "C:/Program Files (x86)/GameEngine/rc.com"
+      - "C:/Program Files (x86)/GameEngine/rc.exe"
+      - "C:/Program Files (x86)/GameEngine/rc"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/GameEngine"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/GameEngine"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20"
+      binary: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: 'C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_a7f69.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.18+a338add32 for .NET Framework
+        Build started 13/12/2026 12:55:18.
+        
+        Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\cmTC_a7f69.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\Debug\\".
+          Creating directory "cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_a7f69.dir\\Debug\\\\" /Fd"cmTC_a7f69.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35214 para x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_a7f69.dir\\Debug\\\\" /Fd"cmTC_a7f69.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
+          CMakeCXXCompilerABI.cpp
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\Debug\\cmTC_a7f69.exe" /INCREMENTAL /ILK:"cmTC_a7f69.dir\\Debug\\cmTC_a7f69.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20/Debug/cmTC_a7f69.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20/Debug/cmTC_a7f69.lib" /MACHINE:X64  /machine:x64 cmTC_a7f69.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_a7f69.vcxproj -> C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\Debug\\cmTC_a7f69.exe
+        AppLocalFromInstalled:
+          "C:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\Debug\\cmTC_a7f69.exe" --installed-bin-dir="C:\\vcpkg\\installed\\x64-windows\\debug\\bin" --tlog-file="cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\cmTC_a7f69.write.1u.tlog" --copied-files-log="cmTC_a7f69.dir\\Debug\\vcpkg.applocal.log"
+        FinalizeBuildStatus:
+          Deleting file "cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\unsuccessfulbuild".
+          Touching "cmTC_a7f69.dir\\Debug\\cmTC_a7f69.tlog\\cmTC_a7f69.lastbuildstate".
+        Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\cmTC_a7f69.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:00.66
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        link line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u1sv20\\Debug\\cmTC_a7f69.exe" /INCREMENTAL /ILK:"cmTC_a7f69.dir\\Debug\\cmTC_a7f69.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20/Debug/cmTC_a7f69.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-u1sv20/Debug/cmTC_a7f69.lib" /MACHINE:X64  /machine:x64 cmTC_a7f69.dir\\Debug\\CMakeCXXCompilerABI.obj] ==> linker [C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe]
+        linker tool for 'CXX': C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe 
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35214.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindGit.cmake:111 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1889 (find_package)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:2160 (cmake_language)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:2401 (__FetchContent_Populate)"
+      - "CMakeLists.txt:16 (FetchContent_MakeAvailable)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git.cmd"
+      - "git"
+    candidate_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/GameEngine/bin/"
+      - "C:/Program Files (x86)/GameEngine/sbin/"
+      - "C:/Program Files (x86)/GameEngine/"
+      - "C:/Users/faust/AppData/Local/Atlassian/SourceTree/git_local/bin/"
+    searched_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/git.cmd.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/git.cmd.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/git.cmd"
+      - "C:/Program Files/PlasticSCM5/server/git.cmd.com"
+      - "C:/Program Files/PlasticSCM5/server/git.cmd.exe"
+      - "C:/Program Files/PlasticSCM5/server/git.cmd"
+      - "C:/Program Files/PlasticSCM5/client/git.cmd.com"
+      - "C:/Program Files/PlasticSCM5/client/git.cmd.exe"
+      - "C:/Program Files/PlasticSCM5/client/git.cmd"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd"
+      - "C:/Windows/System32/git.cmd.com"
+      - "C:/Windows/System32/git.cmd.exe"
+      - "C:/Windows/System32/git.cmd"
+      - "C:/Windows/git.cmd.com"
+      - "C:/Windows/git.cmd.exe"
+      - "C:/Windows/git.cmd"
+      - "C:/Windows/System32/wbem/git.cmd.com"
+      - "C:/Windows/System32/wbem/git.cmd.exe"
+      - "C:/Windows/System32/wbem/git.cmd"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd"
+      - "C:/Windows/System32/OpenSSH/git.cmd.com"
+      - "C:/Windows/System32/OpenSSH/git.cmd.exe"
+      - "C:/Windows/System32/OpenSSH/git.cmd"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git.cmd.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git.cmd.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git.cmd"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git.cmd.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git.cmd.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git.cmd"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git.cmd.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git.cmd.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git.cmd"
+      - "C:/Program Files/dotnet/git.cmd.com"
+      - "C:/Program Files/dotnet/git.cmd.exe"
+      - "C:/Program Files/dotnet/git.cmd"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git.cmd.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git.cmd.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git.cmd"
+      - "C:/Program Files/nodejs/git.cmd.com"
+      - "C:/Program Files/nodejs/git.cmd.exe"
+      - "C:/Program Files/nodejs/git.cmd"
+      - "C:/Program Files/Git/cmd/git.cmd.com"
+      - "C:/Program Files/Git/cmd/git.cmd.exe"
+      - "C:/Program Files/Git/cmd/git.cmd"
+      - "C:/Program Files/Tailscale/git.cmd.com"
+      - "C:/Program Files/Tailscale/git.cmd.exe"
+      - "C:/Program Files/Tailscale/git.cmd"
+      - "C:/Program Files/WSL/git.cmd.com"
+      - "C:/Program Files/WSL/git.cmd.exe"
+      - "C:/Program Files/WSL/git.cmd"
+      - "C:/Program Files/CMake/bin/git.cmd.com"
+      - "C:/Program Files/CMake/bin/git.cmd.exe"
+      - "C:/Program Files/CMake/bin/git.cmd"
+      - "C:/Users/faust/.local/bin/git.cmd.com"
+      - "C:/Users/faust/.local/bin/git.cmd.exe"
+      - "C:/Users/faust/.local/bin/git.cmd"
+      - "C:/Users/faust/anaconda3/git.cmd.com"
+      - "C:/Users/faust/anaconda3/git.cmd.exe"
+      - "C:/Users/faust/anaconda3/git.cmd"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/git.cmd.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/git.cmd.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/git.cmd"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/git.cmd.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/git.cmd.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/git.cmd"
+      - "C:/Users/faust/anaconda3/Library/bin/git.cmd.com"
+      - "C:/Users/faust/anaconda3/Library/bin/git.cmd.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/git.cmd"
+      - "C:/Users/faust/anaconda3/Scripts/git.cmd.com"
+      - "C:/Users/faust/anaconda3/Scripts/git.cmd.exe"
+      - "C:/Users/faust/anaconda3/Scripts/git.cmd"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/git.cmd.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/git.cmd.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/git.cmd"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/git.cmd.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/git.cmd.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/git.cmd"
+      - "C:/Users/faust/.dotnet/tools/git.cmd.com"
+      - "C:/Users/faust/.dotnet/tools/git.cmd.exe"
+      - "C:/Users/faust/.dotnet/tools/git.cmd"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd"
+      - "C:/Users/faust/AppData/Roaming/npm/git.cmd.com"
+      - "C:/Users/faust/AppData/Roaming/npm/git.cmd.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/git.cmd"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/git.cmd.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/git.cmd.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/git.cmd"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/git.cmd.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/git.cmd.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/git.cmd"
+      - "C:/msys64/mingw64/bin/git.cmd.com"
+      - "C:/msys64/mingw64/bin/git.cmd.exe"
+      - "C:/msys64/mingw64/bin/git.cmd"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/git.cmd.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/git.cmd.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/git.cmd"
+      - "C:/Program Files/bin/git.cmd.com"
+      - "C:/Program Files/bin/git.cmd.exe"
+      - "C:/Program Files/bin/git.cmd"
+      - "C:/Program Files/sbin/git.cmd.com"
+      - "C:/Program Files/sbin/git.cmd.exe"
+      - "C:/Program Files/sbin/git.cmd"
+      - "C:/Program Files/git.cmd.com"
+      - "C:/Program Files/git.cmd.exe"
+      - "C:/Program Files/git.cmd"
+      - "C:/Program Files (x86)/bin/git.cmd.com"
+      - "C:/Program Files (x86)/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/bin/git.cmd"
+      - "C:/Program Files (x86)/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/sbin/git.cmd"
+      - "C:/Program Files (x86)/git.cmd.com"
+      - "C:/Program Files (x86)/git.cmd.exe"
+      - "C:/Program Files (x86)/git.cmd"
+      - "C:/Program Files/CMake/bin/git.cmd.com"
+      - "C:/Program Files/CMake/bin/git.cmd.exe"
+      - "C:/Program Files/CMake/bin/git.cmd"
+      - "C:/Program Files/CMake/sbin/git.cmd.com"
+      - "C:/Program Files/CMake/sbin/git.cmd.exe"
+      - "C:/Program Files/CMake/sbin/git.cmd"
+      - "C:/Program Files/CMake/git.cmd.com"
+      - "C:/Program Files/CMake/git.cmd.exe"
+      - "C:/Program Files/CMake/git.cmd"
+      - "C:/Program Files (x86)/GameEngine/bin/git.cmd.com"
+      - "C:/Program Files (x86)/GameEngine/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/GameEngine/bin/git.cmd"
+      - "C:/Program Files (x86)/GameEngine/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/GameEngine/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/GameEngine/sbin/git.cmd"
+      - "C:/Program Files (x86)/GameEngine/git.cmd.com"
+      - "C:/Program Files (x86)/GameEngine/git.cmd.exe"
+      - "C:/Program Files (x86)/GameEngine/git.cmd"
+      - "C:/Users/faust/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.com"
+      - "C:/Users/faust/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.exe"
+      - "C:/Users/faust/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd"
+      - "C:/VulkanSDK/1.4.363.1/Bin/git.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/git.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/git"
+      - "C:/Program Files/PlasticSCM5/server/git.com"
+      - "C:/Program Files/PlasticSCM5/server/git.exe"
+      - "C:/Program Files/PlasticSCM5/server/git"
+      - "C:/Program Files/PlasticSCM5/client/git.com"
+      - "C:/Program Files/PlasticSCM5/client/git.exe"
+      - "C:/Program Files/PlasticSCM5/client/git"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git"
+      - "C:/Windows/System32/git.com"
+      - "C:/Windows/System32/git.exe"
+      - "C:/Windows/System32/git"
+      - "C:/Windows/git.com"
+      - "C:/Windows/git.exe"
+      - "C:/Windows/git"
+      - "C:/Windows/System32/wbem/git.com"
+      - "C:/Windows/System32/wbem/git.exe"
+      - "C:/Windows/System32/wbem/git"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git"
+      - "C:/Windows/System32/OpenSSH/git.com"
+      - "C:/Windows/System32/OpenSSH/git.exe"
+      - "C:/Windows/System32/OpenSSH/git"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/git"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/git"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/git"
+      - "C:/Program Files/dotnet/git.com"
+      - "C:/Program Files/dotnet/git.exe"
+      - "C:/Program Files/dotnet/git"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/git"
+      - "C:/Program Files/nodejs/git.com"
+      - "C:/Program Files/nodejs/git.exe"
+      - "C:/Program Files/nodejs/git"
+      - "C:/Program Files/Git/cmd/git.com"
+    found: "C:/Program Files/Git/cmd/git.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/GameEngine"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/GameEngine"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:541 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:583 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/GameEngine"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/GameEngine"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 17.14.18+a338add32 for .NET Framework
+      Build started 13/12/2026 12:55:35.
+      
+      Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdC.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdC.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+      VcpkgTripletSelection:
+        Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+        Using normalized configuration "Release"
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib "C:\\vcpkg\\installed\\x64-windows\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdC\\CompilerIdC.exe
+      AppLocalFromInstalled:
+        "C:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdC\\CompilerIdC.exe" --installed-bin-dir="C:\\vcpkg\\installed\\x64-windows\\bin" --tlog-file="Debug\\CompilerIdC.tlog\\CompilerIdC.write.1u.tlog" --copied-files-log="Debug\\vcpkg.applocal.log"
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
+      Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\4.5.1\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:01.45
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/4.5.1/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:64 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:105 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/GameEngine/bin/"
+      - "C:/Program Files (x86)/GameEngine/sbin/"
+      - "C:/Program Files (x86)/GameEngine/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/lld-link"
+      - "C:/Program Files/PlasticSCM5/server/lld-link.com"
+      - "C:/Program Files/PlasticSCM5/server/lld-link.exe"
+      - "C:/Program Files/PlasticSCM5/server/lld-link"
+      - "C:/Program Files/PlasticSCM5/client/lld-link.com"
+      - "C:/Program Files/PlasticSCM5/client/lld-link.exe"
+      - "C:/Program Files/PlasticSCM5/client/lld-link"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/Tailscale/lld-link.com"
+      - "C:/Program Files/Tailscale/lld-link.exe"
+      - "C:/Program Files/Tailscale/lld-link"
+      - "C:/Program Files/WSL/lld-link.com"
+      - "C:/Program Files/WSL/lld-link.exe"
+      - "C:/Program Files/WSL/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/faust/.local/bin/lld-link.com"
+      - "C:/Users/faust/.local/bin/lld-link.exe"
+      - "C:/Users/faust/.local/bin/lld-link"
+      - "C:/Users/faust/anaconda3/lld-link.com"
+      - "C:/Users/faust/anaconda3/lld-link.exe"
+      - "C:/Users/faust/anaconda3/lld-link"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link.com"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/lld-link"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link.com"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link.exe"
+      - "C:/Users/faust/anaconda3/Scripts/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/lld-link"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/faust/.dotnet/tools/lld-link.com"
+      - "C:/Users/faust/.dotnet/tools/lld-link.exe"
+      - "C:/Users/faust/.dotnet/tools/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/lld-link"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/lld-link"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link"
+      - "C:/msys64/mingw64/bin/lld-link.com"
+      - "C:/msys64/mingw64/bin/lld-link.exe"
+      - "C:/msys64/mingw64/bin/lld-link"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+      - "C:/Program Files/bin/lld-link.com"
+      - "C:/Program Files/bin/lld-link.exe"
+      - "C:/Program Files/bin/lld-link"
+      - "C:/Program Files/sbin/lld-link.com"
+      - "C:/Program Files/sbin/lld-link.exe"
+      - "C:/Program Files/sbin/lld-link"
+      - "C:/Program Files/lld-link.com"
+      - "C:/Program Files/lld-link.exe"
+      - "C:/Program Files/lld-link"
+      - "C:/Program Files (x86)/bin/lld-link.com"
+      - "C:/Program Files (x86)/bin/lld-link.exe"
+      - "C:/Program Files (x86)/bin/lld-link"
+      - "C:/Program Files (x86)/sbin/lld-link.com"
+      - "C:/Program Files (x86)/sbin/lld-link.exe"
+      - "C:/Program Files (x86)/sbin/lld-link"
+      - "C:/Program Files (x86)/lld-link.com"
+      - "C:/Program Files (x86)/lld-link.exe"
+      - "C:/Program Files (x86)/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Program Files/CMake/sbin/lld-link.com"
+      - "C:/Program Files/CMake/sbin/lld-link.exe"
+      - "C:/Program Files/CMake/sbin/lld-link"
+      - "C:/Program Files/CMake/lld-link.com"
+      - "C:/Program Files/CMake/lld-link.exe"
+      - "C:/Program Files/CMake/lld-link"
+      - "C:/Program Files (x86)/GameEngine/bin/lld-link.com"
+      - "C:/Program Files (x86)/GameEngine/bin/lld-link.exe"
+      - "C:/Program Files (x86)/GameEngine/bin/lld-link"
+      - "C:/Program Files (x86)/GameEngine/sbin/lld-link.com"
+      - "C:/Program Files (x86)/GameEngine/sbin/lld-link.exe"
+      - "C:/Program Files (x86)/GameEngine/sbin/lld-link"
+      - "C:/Program Files (x86)/GameEngine/lld-link.com"
+      - "C:/Program Files (x86)/GameEngine/lld-link.exe"
+      - "C:/Program Files (x86)/GameEngine/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/GameEngine"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/GameEngine"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt"
+      binary: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: 'C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f0c53.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.18+a338add32 for .NET Framework
+        Build started 13/12/2026 12:55:37.
+        
+        Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\cmTC_f0c53.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\Debug\\".
+          Creating directory "cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_f0c53.dir\\Debug\\\\" /Fd"cmTC_f0c53.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35214 para x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_f0c53.dir\\Debug\\\\" /Fd"cmTC_f0c53.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCCompilerABI.c"
+          CMakeCCompilerABI.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\Debug\\cmTC_f0c53.exe" /INCREMENTAL /ILK:"cmTC_f0c53.dir\\Debug\\cmTC_f0c53.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt/Debug/cmTC_f0c53.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt/Debug/cmTC_f0c53.lib" /MACHINE:X64  /machine:x64 cmTC_f0c53.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_f0c53.vcxproj -> C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\Debug\\cmTC_f0c53.exe
+        AppLocalFromInstalled:
+          "C:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\Debug\\cmTC_f0c53.exe" --installed-bin-dir="C:\\vcpkg\\installed\\x64-windows\\debug\\bin" --tlog-file="cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\cmTC_f0c53.write.1u.tlog" --copied-files-log="cmTC_f0c53.dir\\Debug\\vcpkg.applocal.log"
+        FinalizeBuildStatus:
+          Deleting file "cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\unsuccessfulbuild".
+          Touching "cmTC_f0c53.dir\\Debug\\cmTC_f0c53.tlog\\cmTC_f0c53.lastbuildstate".
+        Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\cmTC_f0c53.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:01.69
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        link line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6kcrwt\\Debug\\cmTC_f0c53.exe" /INCREMENTAL /ILK:"cmTC_f0c53.dir\\Debug\\cmTC_f0c53.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt/Debug/cmTC_f0c53.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-6kcrwt/Debug/cmTC_f0c53.lib" /MACHINE:X64  /machine:x64 cmTC_f0c53.dir\\Debug\\CMakeCCompilerABI.obj] ==> linker [C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe]
+        linker tool for 'C': C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe 
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/glfw-src/CMakeLists.txt:3 (project)"
+    message: |
+      Running the C compiler's linker: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35214.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake:84 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:160 (check_c_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:226 (_threads_check_libc)"
+      - "build/_deps/glfw-src/CMakeLists.txt:60 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-2bvrhx"
+      binary: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-2bvrhx"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-src/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-2bvrhx'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_75e92.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.18+a338add32 for .NET Framework
+        Build started 13/12/2026 12:55:39.
+        
+        Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\cmTC_75e92.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\Debug\\".
+          Creating directory "cmTC_75e92.dir\\Debug\\cmTC_75e92.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_75e92.dir\\Debug\\cmTC_75e92.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_75e92.dir\\Debug\\cmTC_75e92.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_75e92.dir\\Debug\\\\" /Fd"cmTC_75e92.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\src.c"
+          Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35214 para x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_75e92.dir\\Debug\\\\" /Fd"cmTC_75e92.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\src.c"
+          src.c
+        C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\src.c(1,10): error C1083: N├úo ├® poss├¡vel abrir arquivo incluir: 'pthread.h': No such file or directory [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\cmTC_75e92.vcxproj]
+        Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\cmTC_75e92.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\cmTC_75e92.vcxproj" (default target) (1) ->
+        (ClCompile target) -> 
+          C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\src.c(1,10): error C1083: N├úo ├® poss├¡vel abrir arquivo incluir: 'pthread.h': No such file or directory [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2bvrhx\\cmTC_75e92.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.77
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CheckLibraryExists.cmake:142 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:175 (check_library_exists)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:238 (_threads_check_lib)"
+      - "build/_deps/glfw-src/CMakeLists.txt:60 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthreads"
+    directories:
+      source: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-pvu27o"
+      binary: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-pvu27o"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-src/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREADS_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-pvu27o'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_5a160.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.18+a338add32 for .NET Framework
+        Build started 13/12/2026 12:55:40.
+        
+        Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\cmTC_5a160.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\Debug\\".
+          Creating directory "cmTC_5a160.dir\\Debug\\cmTC_5a160.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_5a160.dir\\Debug\\cmTC_5a160.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_5a160.dir\\Debug\\cmTC_5a160.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_5a160.dir\\Debug\\\\" /Fd"cmTC_5a160.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35214 para x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_5a160.dir\\Debug\\\\" /Fd"cmTC_5a160.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\CheckFunctionExists.c"
+          CheckFunctionExists.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\Debug\\cmTC_5a160.exe" /INCREMENTAL /ILK:"cmTC_5a160.dir\\Debug\\cmTC_5a160.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-pvu27o/Debug/cmTC_5a160.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-pvu27o/Debug/cmTC_5a160.lib" /MACHINE:X64  /machine:x64 cmTC_5a160.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: n├úo ├® poss├¡vel abrir o arquivo 'pthreads.lib' [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\cmTC_5a160.vcxproj]
+        Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\cmTC_5a160.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\cmTC_5a160.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: n├úo ├® poss├¡vel abrir o arquivo 'pthreads.lib' [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-pvu27o\\cmTC_5a160.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.98
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CheckLibraryExists.cmake:142 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:175 (check_library_exists)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindThreads.cmake:239 (_threads_check_lib)"
+      - "build/_deps/glfw-src/CMakeLists.txt:60 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthread"
+    directories:
+      source: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-jht1bt"
+      binary: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-jht1bt"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-src/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREAD_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-jht1bt'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_03954.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.18+a338add32 for .NET Framework
+        Build started 13/12/2026 12:55:42.
+        
+        Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\cmTC_03954.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\Debug\\".
+          Creating directory "cmTC_03954.dir\\Debug\\cmTC_03954.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_03954.dir\\Debug\\cmTC_03954.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_03954.dir\\Debug\\cmTC_03954.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "C:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_03954.dir\\Debug\\\\" /Fd"cmTC_03954.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\CheckFunctionExists.c"
+          Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35214 para x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"C:\\vcpkg\\installed\\x64-windows\\include" /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_03954.dir\\Debug\\\\" /Fd"cmTC_03954.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\CheckFunctionExists.c"
+          CheckFunctionExists.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\Debug\\cmTC_03954.exe" /INCREMENTAL /ILK:"cmTC_03954.dir\\Debug\\cmTC_03954.ilk" /NOLOGO /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "C:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-jht1bt/Debug/cmTC_03954.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/CMakeFiles/CMakeScratch/TryCompile-jht1bt/Debug/cmTC_03954.lib" /MACHINE:X64  /machine:x64 cmTC_03954.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: n├úo ├® poss├¡vel abrir o arquivo 'pthread.lib' [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\cmTC_03954.vcxproj]
+        Done Building Project "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\cmTC_03954.vcxproj" (default targets) -- FAILED.
+        
+        Build FAILED.
+        
+        "C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\cmTC_03954.vcxproj" (default target) (1) ->
+        (Link target) -> 
+          LINK : fatal error LNK1104: n├úo ├® poss├¡vel abrir o arquivo 'pthread.lib' [C:\\Users\\faust\\Desktop\\Eu\\Aprender\\GameEngine\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jht1bt\\cmTC_03954.vcxproj]
+        
+            0 Warning(s)
+            1 Error(s)
+        
+        Time Elapsed 00:00:00.98
+        
+      exitCode: 1
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindDoxygen.cmake:779 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/FindDoxygen.cmake:964 (_Doxygen_find_doxygen)"
+      - "build/_deps/glfw-src/docs/CMakeLists.txt:35 (find_package)"
+    mode: "program"
+    variable: "DOXYGEN_EXECUTABLE"
+    description: "Doxygen documentation generation tool (https://www.doxygen.nl)"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "doxygen"
+    candidate_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/"
+      - "C:/Program Files/PlasticSCM5/server/"
+      - "C:/Program Files/PlasticSCM5/client/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/faust/.local/bin/"
+      - "C:/Users/faust/anaconda3/"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/"
+      - "C:/Users/faust/anaconda3/Library/bin/"
+      - "C:/Users/faust/anaconda3/Scripts/"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/faust/.dotnet/tools/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/faust/AppData/Roaming/npm/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/GameEngine/bin/"
+      - "C:/Program Files (x86)/GameEngine/sbin/"
+      - "C:/Program Files (x86)/GameEngine/"
+      - "/REGISTRY-NOTFOUND/bin/"
+      - "/Applications/Doxygen.app/Contents/Resources/"
+      - "/Applications/Doxygen.app/Contents/MacOS/"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/"
+    searched_directories:
+      - "C:/VulkanSDK/1.4.363.1/Bin/doxygen.com"
+      - "C:/VulkanSDK/1.4.363.1/Bin/doxygen.exe"
+      - "C:/VulkanSDK/1.4.363.1/Bin/doxygen"
+      - "C:/Program Files/PlasticSCM5/server/doxygen.com"
+      - "C:/Program Files/PlasticSCM5/server/doxygen.exe"
+      - "C:/Program Files/PlasticSCM5/server/doxygen"
+      - "C:/Program Files/PlasticSCM5/client/doxygen.com"
+      - "C:/Program Files/PlasticSCM5/client/doxygen.exe"
+      - "C:/Program Files/PlasticSCM5/client/doxygen"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/doxygen.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/doxygen.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/doxygen"
+      - "C:/Windows/System32/doxygen.com"
+      - "C:/Windows/System32/doxygen.exe"
+      - "C:/Windows/System32/doxygen"
+      - "C:/Windows/doxygen.com"
+      - "C:/Windows/doxygen.exe"
+      - "C:/Windows/doxygen"
+      - "C:/Windows/System32/wbem/doxygen.com"
+      - "C:/Windows/System32/wbem/doxygen.exe"
+      - "C:/Windows/System32/wbem/doxygen"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/doxygen.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/doxygen.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/doxygen"
+      - "C:/Windows/System32/OpenSSH/doxygen.com"
+      - "C:/Windows/System32/OpenSSH/doxygen.exe"
+      - "C:/Windows/System32/OpenSSH/doxygen"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/doxygen.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/doxygen.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/doxygen"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/doxygen.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/doxygen.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/doxygen"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/doxygen.com"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/doxygen.exe"
+      - "C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/doxygen"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/doxygen.com"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/doxygen.exe"
+      - "C:/Program Files/HP/OMEN-Broadcast/Common/doxygen"
+      - "C:/Program Files/dotnet/doxygen.com"
+      - "C:/Program Files/dotnet/doxygen.exe"
+      - "C:/Program Files/dotnet/doxygen"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/doxygen.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/doxygen.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/doxygen"
+      - "C:/Program Files/nodejs/doxygen.com"
+      - "C:/Program Files/nodejs/doxygen.exe"
+      - "C:/Program Files/nodejs/doxygen"
+      - "C:/Program Files/Git/cmd/doxygen.com"
+      - "C:/Program Files/Git/cmd/doxygen.exe"
+      - "C:/Program Files/Git/cmd/doxygen"
+      - "C:/Program Files/Tailscale/doxygen.com"
+      - "C:/Program Files/Tailscale/doxygen.exe"
+      - "C:/Program Files/Tailscale/doxygen"
+      - "C:/Program Files/WSL/doxygen.com"
+      - "C:/Program Files/WSL/doxygen.exe"
+      - "C:/Program Files/WSL/doxygen"
+      - "C:/Program Files/CMake/bin/doxygen.com"
+      - "C:/Program Files/CMake/bin/doxygen.exe"
+      - "C:/Program Files/CMake/bin/doxygen"
+      - "C:/Users/faust/.local/bin/doxygen.com"
+      - "C:/Users/faust/.local/bin/doxygen.exe"
+      - "C:/Users/faust/.local/bin/doxygen"
+      - "C:/Users/faust/anaconda3/doxygen.com"
+      - "C:/Users/faust/anaconda3/doxygen.exe"
+      - "C:/Users/faust/anaconda3/doxygen"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/doxygen.com"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/doxygen.exe"
+      - "C:/Users/faust/anaconda3/Library/mingw-w64/bin/doxygen"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/doxygen.com"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/doxygen.exe"
+      - "C:/Users/faust/anaconda3/Library/usr/bin/doxygen"
+      - "C:/Users/faust/anaconda3/Library/bin/doxygen.com"
+      - "C:/Users/faust/anaconda3/Library/bin/doxygen.exe"
+      - "C:/Users/faust/anaconda3/Library/bin/doxygen"
+      - "C:/Users/faust/anaconda3/Scripts/doxygen.com"
+      - "C:/Users/faust/anaconda3/Scripts/doxygen.exe"
+      - "C:/Users/faust/anaconda3/Scripts/doxygen"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/doxygen.com"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/doxygen.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Python/Launcher/doxygen"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/doxygen.com"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/doxygen.exe"
+      - "C:/Users/faust/AppData/Local/Microsoft/WindowsApps/doxygen"
+      - "C:/Users/faust/.dotnet/tools/doxygen.com"
+      - "C:/Users/faust/.dotnet/tools/doxygen.exe"
+      - "C:/Users/faust/.dotnet/tools/doxygen"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/doxygen.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/doxygen.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/doxygen"
+      - "C:/Users/faust/AppData/Roaming/npm/doxygen.com"
+      - "C:/Users/faust/AppData/Roaming/npm/doxygen.exe"
+      - "C:/Users/faust/AppData/Roaming/npm/doxygen"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/doxygen.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/doxygen.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.3/bin/doxygen"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/doxygen.com"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/doxygen.exe"
+      - "C:/Users/faust/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/doxygen"
+      - "C:/msys64/mingw64/bin/doxygen.com"
+      - "C:/msys64/mingw64/bin/doxygen.exe"
+      - "C:/msys64/mingw64/bin/doxygen"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/doxygen.com"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/doxygen.exe"
+      - "C:/Users/faust/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/doxygen"
+      - "C:/Program Files/bin/doxygen.com"
+      - "C:/Program Files/bin/doxygen.exe"
+      - "C:/Program Files/bin/doxygen"
+      - "C:/Program Files/sbin/doxygen.com"
+      - "C:/Program Files/sbin/doxygen.exe"
+      - "C:/Program Files/sbin/doxygen"
+      - "C:/Program Files/doxygen.com"
+      - "C:/Program Files/doxygen.exe"
+      - "C:/Program Files/doxygen"
+      - "C:/Program Files (x86)/bin/doxygen.com"
+      - "C:/Program Files (x86)/bin/doxygen.exe"
+      - "C:/Program Files (x86)/bin/doxygen"
+      - "C:/Program Files (x86)/sbin/doxygen.com"
+      - "C:/Program Files (x86)/sbin/doxygen.exe"
+      - "C:/Program Files (x86)/sbin/doxygen"
+      - "C:/Program Files (x86)/doxygen.com"
+      - "C:/Program Files (x86)/doxygen.exe"
+      - "C:/Program Files (x86)/doxygen"
+      - "C:/Program Files/CMake/bin/doxygen.com"
+      - "C:/Program Files/CMake/bin/doxygen.exe"
+      - "C:/Program Files/CMake/bin/doxygen"
+      - "C:/Program Files/CMake/sbin/doxygen.com"
+      - "C:/Program Files/CMake/sbin/doxygen.exe"
+      - "C:/Program Files/CMake/sbin/doxygen"
+      - "C:/Program Files/CMake/doxygen.com"
+      - "C:/Program Files/CMake/doxygen.exe"
+      - "C:/Program Files/CMake/doxygen"
+      - "C:/Program Files (x86)/GameEngine/bin/doxygen.com"
+      - "C:/Program Files (x86)/GameEngine/bin/doxygen.exe"
+      - "C:/Program Files (x86)/GameEngine/bin/doxygen"
+      - "C:/Program Files (x86)/GameEngine/sbin/doxygen.com"
+      - "C:/Program Files (x86)/GameEngine/sbin/doxygen.exe"
+      - "C:/Program Files (x86)/GameEngine/sbin/doxygen"
+      - "C:/Program Files (x86)/GameEngine/doxygen.com"
+      - "C:/Program Files (x86)/GameEngine/doxygen.exe"
+      - "C:/Program Files (x86)/GameEngine/doxygen"
+      - "/REGISTRY-NOTFOUND/bin/doxygen.com"
+      - "/REGISTRY-NOTFOUND/bin/doxygen.exe"
+      - "/REGISTRY-NOTFOUND/bin/doxygen"
+      - "/Applications/Doxygen.app/Contents/Resources/doxygen.com"
+      - "/Applications/Doxygen.app/Contents/Resources/doxygen.exe"
+      - "/Applications/Doxygen.app/Contents/Resources/doxygen"
+      - "/Applications/Doxygen.app/Contents/MacOS/doxygen.com"
+      - "/Applications/Doxygen.app/Contents/MacOS/doxygen.exe"
+      - "/Applications/Doxygen.app/Contents/MacOS/doxygen"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/doxygen.com"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/doxygen.exe"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/doxygen"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/doxygen.com"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/doxygen.exe"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/doxygen"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\VulkanSDK\\1.4.363.1\\Bin"
+        - "C:\\Program Files\\PlasticSCM5\\server"
+        - "C:\\Program Files\\PlasticSCM5\\client"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\faust\\.local\\bin"
+        - "C:\\Users\\faust\\anaconda3"
+        - "C:\\Users\\faust\\anaconda3\\Library\\mingw-w64\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\usr\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Library\\bin"
+        - "C:\\Users\\faust\\anaconda3\\Scripts"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\faust\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\faust\\.dotnet\\tools"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\faust\\AppData\\Roaming\\npm"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\bin"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\msys64\\mingw64\\bin"
+        - "c:\\Users\\faust\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\faust\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/GameEngine"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/GameEngine"
+...
