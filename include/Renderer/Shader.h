@@ -7,7 +7,6 @@
 #include <iostream>
 
 
-
 class Shader
 {
 public:
@@ -21,5 +20,10 @@ public:
     void setBool(const std::string &name, bool value) const;
     void setInt(const std::string &name, int value) const;
     void setFloat(const std::string &name, float value) const;
+    // get uniform location
+    int getUniformLocation(const std::string &name) const;
+
+
+    unsigned int getID() const { return ID; }
 };
 #endif

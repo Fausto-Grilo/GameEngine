@@ -27,6 +27,9 @@ add_executable(GameEngine
     src/main.cpp
     src/Engine/Window.cpp
     src/Renderer/Shader.cpp
+    src/Renderer/Mesh.cpp
+    src/Renderer/Material.cpp
+    include/utils/images/stb_image.cpp
 )
 
 # Include Engine headers

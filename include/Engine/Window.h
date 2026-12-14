@@ -10,11 +10,11 @@ class Window
 private:
     GLFWwindow *window;
     int width;
-    int heigth;
+    int height;
     std::string title;
 
 public:
-    Window(int width, int heigth, const char *title);
+    Window(int width, int height, const char *title);
     ~Window();
     GLFWwindow *getWindow();
 };

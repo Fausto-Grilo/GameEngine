@@ -6,8 +6,8 @@ static void framebuffer_size_callback(GLFWwindow*, int width, int height) {
     glViewport(0, 0, width, height);
 }
 
-Window::Window(int width, int heigth, const char* title)
-    : width(width), heigth(heigth), title(title), window(nullptr)
+Window::Window(int width, int height, const char* title)
+    : width(width), height(height), title(title), window(nullptr)
 {
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW" << std::endl;
@@ -18,7 +18,7 @@ Window::Window(int width, int heigth, const char* title)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    window = glfwCreateWindow(width, heigth, title, nullptr, nullptr);
+    window = glfwCreateWindow(width, height, title, nullptr, nullptr);
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();
@@ -30,6 +30,9 @@ Window::Window(int width, int heigth, const char* title)
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
+        glfwDestroyWindow(window);
+        window = nullptr;
+        glfwTerminate();
         return;
     }
 }
