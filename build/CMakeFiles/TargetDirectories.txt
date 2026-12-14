@@ -10,3 +10,7 @@ C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-build/src/CMakeFi
 C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-build/src/CMakeFiles/update_mappings.dir
 C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-build/src/CMakeFiles/INSTALL.dir
 C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glfw-build/docs/CMakeFiles/INSTALL.dir
+C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glm-build/CMakeFiles/INSTALL.dir
+C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glm-build/CMakeFiles/ALL_BUILD.dir
+C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glm-build/glm/CMakeFiles/glm.dir
+C:/Users/faust/Desktop/Eu/Aprender/GameEngine/build/_deps/glm-build/glm/CMakeFiles/INSTALL.dir

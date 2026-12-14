@@ -10,10 +10,10 @@
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Shader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Mesh.cpp">
+    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Texture.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Material.cpp">
+    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Mesh.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\include\utils\images\stb_image.cpp">

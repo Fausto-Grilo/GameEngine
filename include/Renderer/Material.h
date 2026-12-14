@@ -1,32 +1,16 @@
-
 #pragma once
-
 #include "Renderer/Shader.h"
+#include "Renderer/Texture.h"
 
-class Material {
-private:
-    Shader& shader;
+struct Material {
+    Shader* shader = nullptr;
+    Texture* texture = nullptr;
 
-    unsigned int textureID;
-    int textureLocation;
-    bool invertY;
+    Material() = default;
+    Material(Shader* s, Texture* t) : shader(s), texture(t) {}
 
-    void loadTexture(const char* texturePath);
-
-public:
-    Material(Shader& shader, const char* texturePath, bool invertY);
-    ~Material();
-
-    // Prevent accidental copying of OpenGL resources
-    Material(const Material&) = delete;
-    Material& operator=(const Material&) = delete;
-
-    // Allow move semantics
-    Material(Material&&) = default;
-    Material& operator=(Material&&) = default;
-
-    void bind() const;
-    unsigned int getShaderID() const;
-    unsigned int getTextureID() const;
-    int getTextureLocation() const;
+    void bind() const {
+        if (shader) shader->use();
+        if (texture) texture->bind(0);
+    }
 };

@@ -3,6 +3,7 @@ project(GameEngine LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Use FetchContent for GLFW (works cross-platform)
 include(FetchContent)
@@ -14,6 +15,14 @@ FetchContent_Declare(
     GIT_TAG        3.4
 )
 FetchContent_MakeAvailable(glfw)
+
+# GLM (header-only)
+FetchContent_Declare(
+    glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG        1.0.1
+)
+FetchContent_MakeAvailable(glm)
 
 # GLAD - use local generated files
 add_library(glad STATIC src/glad/src/glad.c)
@@ -27,13 +36,13 @@ add_executable(GameEngine
     src/main.cpp
     src/Engine/Window.cpp
     src/Renderer/Shader.cpp
+    src/Renderer/Texture.cpp
     src/Renderer/Mesh.cpp
-    src/Renderer/Material.cpp
     include/utils/images/stb_image.cpp
 )
 
 # Include Engine headers
-target_include_directories(GameEngine PUBLIC include)
+target_include_directories(GameEngine PUBLIC include ${glm_SOURCE_DIR})
 
 # Link libraries
 target_link_libraries(GameEngine PRIVATE

@@ -1,23 +1,20 @@
 #pragma once
-#include "Renderer/Material.h"
+#include <glad/glad.h>
 
 class Mesh {
 private:
-    unsigned int VBO;
-    unsigned int VAO;
-    unsigned int EBO;
-
-    unsigned int indexCount;
-    Material& material;
+    unsigned int VAO = 0, VBO = 0, EBO = 0;
+    unsigned int indexCount = 0;
 
 public:
-    Mesh(
-        const float vertices[],
-        unsigned int vertexCount,
-        const unsigned int indices[],
-        unsigned int indexCount,
-        Material& material
-    );
+    Mesh() = default;
+    Mesh(const float* vertices, unsigned int vertexCount, const unsigned int* indices, unsigned int indexCount);
+    ~Mesh();
 
-    void render();
+    Mesh(const Mesh&) = delete;
+    Mesh& operator=(const Mesh&) = delete;
+    Mesh(Mesh&& other) noexcept;
+    Mesh& operator=(Mesh&& other) noexcept;
+
+    void draw() const;
 };

@@ -196,7 +196,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\ALL_BUILD.vcxproj">
+    <ProjectReference Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glm-build\ALL_BUILD.vcxproj">
       <Project>{C466F42E-1EBC-310B-9086-446C4039F4C7}</Project>
       <Name>ALL_BUILD</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>

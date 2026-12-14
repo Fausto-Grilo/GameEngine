@@ -186,6 +186,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{AD4F6303-9EA6-3608-93F1-10A0DE635241}</Project>
       <Name>glfw</Name>
     </ProjectReference>
+    <ProjectReference Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\build\_deps\glm-build\glm\glm.vcxproj">
+      <Project>{709E002E-B435-372E-8510-22422F4A1EB3}</Project>
+      <Name>glm</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
