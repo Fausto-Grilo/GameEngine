@@ -370,6 +370,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   <ItemGroup>
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\main.cpp" />
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Engine\Window.cpp" />
+    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Renderer\Shader.cpp" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

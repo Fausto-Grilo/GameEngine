@@ -26,6 +26,7 @@ find_package(OpenGL REQUIRED)
 add_executable(GameEngine
     src/main.cpp
     src/Engine/Window.cpp
+    src/Renderer/Shader.cpp
 )
 
 # Include Engine headers
