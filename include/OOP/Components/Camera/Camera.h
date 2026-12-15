@@ -52,5 +52,14 @@ public:
 
         return glm::inverse(transform->getTransformMatrix());
     }
+
+    glm::vec3 getPosition() const {
+        const GameObject* object = getGameObject();
+        if (!object)
+            return glm::vec3(0.0f);
+
+        const Transform* transform = object->getComponent<Transform>();
+        return transform ? transform->position : glm::vec3(0.0f);
+    }
     
 };

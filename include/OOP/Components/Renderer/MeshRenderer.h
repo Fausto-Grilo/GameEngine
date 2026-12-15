@@ -3,6 +3,7 @@
 #include "Renderer/Mesh.h"
 #include "Renderer/Material.h"
 #include "OOP/Component.h"
+#include "OOP/Components/Light/Light.h"
 #include "OOP/Components/Transform/Transform.h"
 #include "OOP/GameObject.h"
 
@@ -17,6 +18,8 @@ private:
     int transformLoc = -1;
     int viewLoc = -1;
     int projectionLoc = -1;
+
+    
 
     Transform* transform = nullptr;
 
@@ -48,6 +51,7 @@ private:
         );
 
 
+
     }
 
 public:
@@ -75,16 +79,23 @@ public:
         projectionLoc = glGetUniformLocation(
             material.shader->getID(),
             "projection"
-        );
+        );        
 
-        
     }
 
     void render() override {
         if (!transform || transformLoc == -1)
             return;
-        material.bind();
+        material.bind();   
         updateUniforms();
+        Light* light = scene->getMainLight();
+        const glm::vec3 lightPosition = light ? light->getPosition() : glm::vec3(0.0f);
+        const glm::vec3 lightColor = light ? light->color * light->intensity : glm::vec3(0.0f);
+        material.updateUniforms(
+            scene->getMainCamera()->getPosition(),
+            lightPosition,
+            lightColor
+        );
         mesh.draw();
     }
 };

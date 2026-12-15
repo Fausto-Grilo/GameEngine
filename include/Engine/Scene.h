@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "OOP/Components/Camera/Camera.h"
+#include "OOP/Components/Light/Light.h"
 #include "OOP/GameObject.h"
 
 class Scene {
@@ -24,6 +25,19 @@ public:
 
     Camera* getMainCamera() const {
         return mainCamera;
+    }
+
+    Light* getMainLight() const {
+        for (const auto& gameObject : gameObjects) {
+            if (!gameObject->active)
+                continue;
+
+            Light* light = gameObject->getComponent<Light>();
+            if (light)
+                return light;
+        }
+
+        return nullptr;
     }
 
     GameObject& createGameObject(const std::string& name) {
