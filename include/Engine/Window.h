@@ -1,20 +1,36 @@
 #pragma once
-
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
-#include <glad/glad.h>
-#include <string>
 
-class Window
-{
+class Window {
 private:
-    GLFWwindow *window;
+    GLFWwindow* window = nullptr;
+
     int width;
     int height;
-    std::string title;
+
+    Window(); // Construtor privado
+
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
+
+    static Window* instance;
+
+    static void framebufferSizeCallback(
+        GLFWwindow* window,
+        int width,
+        int height
+    );
 
 public:
-    Window(int width, int height, const char *title);
-    ~Window();
-    GLFWwindow *getWindow();
+    static Window& getInstance();
+
+    void create(int width, int height, const char* title);
+
+    int getWidth() const;
+    int getHeight() const;
+
+    float getAspectRatio() const;
+
+    GLFWwindow* getNativeWindow() const;
 };

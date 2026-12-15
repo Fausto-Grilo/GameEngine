@@ -8,12 +8,17 @@
 
 #include "Component.h"
 
+class Scene;
+
 class GameObject
 {
     private:
         std::unordered_map<std::type_index, std::unique_ptr<Component>> components;
 
     public:
+
+        Scene* scene = nullptr;
+
 
         std::string name;
         bool active = true;
@@ -24,12 +29,20 @@ class GameObject
         template <typename T, typename... Args>
         T* addComponent(Args&&... args) {
 
+            auto type = std::type_index(typeid(T));
+
+            auto it = components.find(type);
+
+            if (it != components.end()) {
+                return static_cast<T*>(it->second.get());
+            }
+
             auto comp = std::make_unique<T>(
                 std::forward<Args>(args)...
             );
 
             comp->setGameObject(this);
-            
+
             T* rawPtr = comp.get();
 
             components.emplace(
@@ -43,13 +56,25 @@ class GameObject
 
 
         template <typename T>
-        T* getComponent() const {
+        T* getComponent() {
             auto it = components.find(std::type_index(typeid(T)));
             if (it != components.end()) {
                 return static_cast<T*>(it->second.get());
             }
             return nullptr;
         }
+
+        template <typename T>
+        const T* getComponent() const {
+
+            auto it = components.find(std::type_index(typeid(T)));
+
+            if (it != components.end())
+                return static_cast<const T*>(it->second.get());
+            
+            return nullptr;
+        }
+
 
         void start(){
             if (!active) return;
@@ -64,4 +89,13 @@ class GameObject
                 comp->update(dt);
             }
         }
+
+        void render() {
+            if (!active) return;
+
+            for (auto& [type, comp] : components) {
+                comp->render();
+            }
+        }
+
 };

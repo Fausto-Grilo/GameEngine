@@ -9,17 +9,24 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+class Scene;
 class MeshRenderer : public Component {
 
 private:
 
     int transformLoc = -1;
+    int viewLoc = -1;
+    int projectionLoc = -1;
 
     Transform* transform = nullptr;
+
+    Scene* scene = nullptr;
 
     void updateUniforms() {
 
         glm::mat4 model = transform->getTransformMatrix();
+        glm::mat4 view = scene->getMainCamera()->getViewMatrix();
+        glm::mat4 projection = scene->getMainCamera()->getProjectionMatrix();
 
         glUniformMatrix4fv(
             transformLoc,
@@ -27,6 +34,20 @@ private:
             GL_FALSE,
             glm::value_ptr(model)
         );
+        glUniformMatrix4fv(
+            viewLoc,
+            1,
+            GL_FALSE,
+            glm::value_ptr(view)
+        );
+        glUniformMatrix4fv(
+            projectionLoc,
+            1,
+            GL_FALSE,
+            glm::value_ptr(projection)
+        );
+
+
     }
 
 public:
@@ -41,22 +62,29 @@ public:
     void start() override {
 
         transform = getGameObject()->getComponent<Transform>();
+        scene = getGameObject()->scene;
 
         transformLoc = glGetUniformLocation(
             material.shader->getID(),
             "transform"
         );
+        viewLoc = glGetUniformLocation(
+            material.shader->getID(),
+            "view"
+        );
+        projectionLoc = glGetUniformLocation(
+            material.shader->getID(),
+            "projection"
+        );
+
+        
     }
 
-    void update(float dt) override {
-
+    void render() override {
         if (!transform || transformLoc == -1)
             return;
-
         material.bind();
-
         updateUniforms();
-
         mesh.draw();
     }
 };

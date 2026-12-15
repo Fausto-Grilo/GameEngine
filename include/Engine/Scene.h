@@ -3,17 +3,28 @@
 #include <vector>
 #include <memory>
 
+#include "OOP/Components/Camera/Camera.h"
 #include "OOP/GameObject.h"
 
 class Scene {
 
 private:
 
+    Camera* mainCamera = nullptr;
+    
     std::vector<std::unique_ptr<GameObject>> gameObjects;
 
     bool started = false;
 
 public:
+
+    void setMainCamera(Camera* camera) {
+        mainCamera = camera;
+    }
+
+    Camera* getMainCamera() const {
+        return mainCamera;
+    }
 
     GameObject& createGameObject(const std::string& name) {
 
@@ -23,10 +34,16 @@ public:
 
         gameObjects.push_back(std::move(gameObject));
 
+        reference.scene = this;
+
         return reference;
     }
 
     void start() {
+
+        if(mainCamera == nullptr){
+            std::cerr << "É nessesário existir uma Main Camera" << '\n';
+        }
 
         if (started) return;
 
@@ -49,6 +66,13 @@ public:
                 continue;
 
             gameObject->update(dt);
+        }
+    }
+
+    void render() {
+        for (auto& gameObject : gameObjects) {
+            if (gameObject->active)
+                gameObject->render();
         }
     }
 };

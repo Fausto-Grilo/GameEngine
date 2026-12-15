@@ -21,9 +21,26 @@ void processInput(GLFWwindow* window) {
 }
 
 int main() {
-    Window windowObj(800, 600, "My Game");
-    GLFWwindow* window = windowObj.getWindow();
-    if (!window) return -1;
+    if (!glfwInit()) return -1;
+    Window& windowObj = Window::getInstance();
+    windowObj.create(800, 600, "My Game");
+
+    GLFWwindow* window = windowObj.getNativeWindow();
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+
+    glfwMakeContextCurrent(window);
+
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        glfwTerminate();
+        return -1;
+    }
+
+    // Enable Depth
+    glEnable(GL_DEPTH_TEST);
+
 
     float vertices[] = {
         // Coordinates       // Color          // Texture Coords
@@ -95,6 +112,15 @@ int main() {
         std::move(material)
     );
 
+    GameObject& cameraObject = scene1.createGameObject("Main Camera");
+
+    cameraObject.addComponent<Transform>();
+
+    Camera* camera = cameraObject.addComponent<Camera>();
+
+    scene1.setMainCamera(camera);
+
+
 #pragma region view
     glm::mat4 view = glm::mat4(1.0f);
     // note that we’re translating the scene in the reverse direction
@@ -124,18 +150,12 @@ int main() {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-
-        int viewLoc = glGetUniformLocation(shader.ID, "view");
-        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
-
-        int projLoc = glGetUniformLocation(shader.ID, "projection");
-        glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(proj));
-
-        cube.getComponent<Transform>()->rotation = glm::vec3(45);
+        Transform *camTransform = cameraObject.getComponent<Transform>();
+        camTransform->position += glm::vec3(0,0,1) * dt;
 
         scene1.update(dt);
+        scene1.render();
         
-
 
         glfwSwapBuffers(window);
         glfwPollEvents();

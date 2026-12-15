@@ -11,7 +11,7 @@ class Transform : public Component{
         glm::vec3 rotation = glm::vec3(0);
         glm::vec3 scale = glm::vec3(1);
 
-        glm::mat4 getTransformMatrix() {
+        glm::mat4 getTransformMatrix() const {
 
             glm::mat4 transform = glm::mat4(1.0f);
 
@@ -25,4 +25,5 @@ class Transform : public Component{
 
             return transform;
         }
+
 };

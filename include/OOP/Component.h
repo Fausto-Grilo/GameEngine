@@ -7,6 +7,8 @@ private:
     GameObject* gameObject = nullptr;
 
 public:
+
+
     virtual ~Component() = default;
 
     void setGameObject(GameObject* object) {
@@ -17,6 +19,12 @@ public:
         return gameObject;
     }
 
+    const GameObject* getGameObject() const {
+        return gameObject;
+    }
+
     virtual void start() {}
     virtual void update(float dt) {}
+    virtual void render() {}
+
 };
