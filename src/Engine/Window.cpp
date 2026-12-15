@@ -35,6 +35,9 @@ Window::Window(int width, int height, const char* title)
         glfwTerminate();
         return;
     }
+
+    glEnable(GL_DEPTH_TEST);
+
 }
 
 Window::~Window() {
