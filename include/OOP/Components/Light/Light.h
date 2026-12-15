@@ -8,8 +8,9 @@
 
 class Light : public Component {
 public:
-    glm::vec3 color = glm::vec3(1.0f);
-    float intensity = 1.0f;
+    glm::vec3 ambient = glm::vec3(0.1f);
+    glm::vec3 diffuse = glm::vec3(1.0f);
+    glm::vec3 specular = glm::vec3(1.0f);
 
     glm::vec3 getPosition() const {
         const GameObject* object = getGameObject();

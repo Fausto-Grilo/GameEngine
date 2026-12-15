@@ -9,6 +9,8 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <iostream>
+#include <memory>
 
 class Scene;
 class MeshRenderer : public Component {
@@ -57,9 +59,9 @@ private:
 public:
 
     Mesh mesh;
-    Material material;
+    std::shared_ptr<Material> material;
 
-    MeshRenderer(Mesh mesh, Material material)
+    MeshRenderer(Mesh mesh, std::shared_ptr<Material> material)
         : mesh(std::move(mesh)),
           material(std::move(material)) {}
 
@@ -68,34 +70,40 @@ public:
         transform = getGameObject()->getComponent<Transform>();
         scene = getGameObject()->scene;
 
+        if (!material || !material->getShader()) {
+            std::cerr << "MeshRenderer requires a material with a shader\n";
+            return;
+        }
+
         transformLoc = glGetUniformLocation(
-            material.shader->getID(),
+            material->getShader()->getID(),
             "transform"
         );
         viewLoc = glGetUniformLocation(
-            material.shader->getID(),
+            material->getShader()->getID(),
             "view"
         );
         projectionLoc = glGetUniformLocation(
-            material.shader->getID(),
+            material->getShader()->getID(),
             "projection"
         );        
 
     }
 
     void render() override {
-        if (!transform || transformLoc == -1)
+        if (!transform || !material || !material->getShader() || transformLoc == -1)
             return;
-        material.bind();   
-        updateUniforms();
+
         Light* light = scene->getMainLight();
-        const glm::vec3 lightPosition = light ? light->getPosition() : glm::vec3(0.0f);
-        const glm::vec3 lightColor = light ? light->color * light->intensity : glm::vec3(0.0f);
-        material.updateUniforms(
-            scene->getMainCamera()->getPosition(),
-            lightPosition,
-            lightColor
-        );
+        MaterialRenderContext context;
+        context.viewPosition = scene->getMainCamera()->getPosition();
+        context.lightPosition = light ? light->getPosition() : glm::vec3(0.0f);
+        context.lightAmbient = light ? light->ambient : glm::vec3(0.0f);
+        context.lightDiffuse = light ? light->diffuse : glm::vec3(0.0f);
+        context.lightSpecular = light ? light->specular : glm::vec3(0.0f);
+
+        material->bind(context);
+        updateUniforms();
         mesh.draw();
     }
 };

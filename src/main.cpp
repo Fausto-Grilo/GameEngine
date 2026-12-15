@@ -2,6 +2,8 @@
 #include "Renderer/Shader.h"
 #include "Renderer/Texture.h"
 #include "Renderer/Material.h"
+#include "Renderer/PhongMaterial.h"
+#include "Renderer/UnlitMaterial.h"
 #include "Renderer/Mesh.h"
 #include "Engine/Scene.h"
 #include "OOP/Components/Transform/Transform.h"
@@ -13,6 +15,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include <iostream>
+#include <memory>
 
 void processInput(GLFWwindow* window) {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
@@ -99,44 +102,49 @@ int main() {
     };
 
     Shader shader("assets/shaders/shader.vs", "assets/shaders/shader.fs");
-    Texture texture1("assets/images/container.jpg", false);
-    Texture texture2("assets/images/awesomeface.png", true);
-    Material material(&shader, &texture1, glm::vec3(1,1,1));
+    Shader lightShader("assets/shaders/shader.vs", "assets/shaders/light.fs");
+    Texture diffuseTexture("assets/images/container2.png", false);
+    Texture specularTexture("assets/images/container2_specular.png", false);
+    std::shared_ptr<Material> material = std::make_shared<PhongMaterial>(
+        &shader,
+        &diffuseTexture,
+        &specularTexture
+    );
+    std::shared_ptr<Material> lightMaterial = std::make_shared<UnlitMaterial>(&lightShader);
     Mesh mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
+    Mesh lightMesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
 
     Scene scene1;
 
     GameObject& cube = scene1.createGameObject("Cube");    
-    cube.addComponent<Transform>()->rotation = glm::vec3(45);
+    Transform* cubeTransform = cube.addComponent<Transform>();
+    cubeTransform->position = glm::vec3(-0.8f, -0.2f, 0.0f);
+    cubeTransform->rotation = glm::vec3(-14.0f, 40.0f, 0.0f);
     cube.addComponent<MeshRenderer>(
         std::move(mesh),
-        std::move(material)
+        material
     );
 
     GameObject& lightObject = scene1.createGameObject("Main Light");
-    lightObject.addComponent<Transform>()->position = glm::vec3(1.2f, 1.0f, 2.0f);
-    lightObject.addComponent<Light>();
+    Transform* lightTransform = lightObject.addComponent<Transform>();
+    lightTransform->position = glm::vec3(1.2f, 0.8f, 0.5f);
+    lightTransform->scale = glm::vec3(0.2f);
+    Light* light = lightObject.addComponent<Light>();
+    light->ambient = glm::vec3(0.1f);
+    light->diffuse = glm::vec3(1.0f);
+    light->specular = glm::vec3(1.0f);
+    lightObject.addComponent<MeshRenderer>(
+        std::move(lightMesh),
+        lightMaterial
+    );
 
     GameObject& cameraObject = scene1.createGameObject("Main Camera");
 
-    cameraObject.addComponent<Transform>()->position = glm::vec3(0,0,1.5);
+    cameraObject.addComponent<Transform>()->position = glm::vec3(0.0f, 0.0f, 3.0f);
 
     Camera* camera = cameraObject.addComponent<Camera>();
 
     scene1.setMainCamera(camera);
-
-
-#pragma region view
-    glm::mat4 view = glm::mat4(1.0f);
-    // note that we’re translating the scene in the reverse direction
-    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
-    glm::mat4 proj = glm::perspective(glm::radians(45.0f), (float)800 /(float)600, 0.1f, 100.0f);
-
-    glm::mat4 model = glm::mat4(1.0f);
-
-
-#pragma endregion
-
 
 
     float lastFrame = 0.0f;
@@ -156,12 +164,6 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         
-        Transform *camTransform = cameraObject.getComponent<Transform>();
-        if(camTransform->position.z < 3)
-            camTransform->position += glm::vec3(0,0,1) * dt;
-
-        lightObject.getComponent<Transform>()->position += glm::vec3(1.2, glm::sin(currentFrame), 2);
-
         scene1.update(dt);
         scene1.render();
         
