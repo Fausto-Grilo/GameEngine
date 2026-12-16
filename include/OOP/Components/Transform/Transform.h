@@ -26,4 +26,27 @@ class Transform : public Component{
             return transform;
         }
 
+        glm::vec3 getForward() const {
+            glm::mat4 rotationMatrix(1.0f);
+
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.x), glm::vec3(1, 0, 0));
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.y), glm::vec3(0, 1, 0));
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.z), glm::vec3(0, 0, 1));
+
+            return glm::normalize(glm::vec3(rotationMatrix * glm::vec4(0, 0, -1, 0)));
+        }
+
+        glm::vec3 getRight() const {
+            glm::mat4 rotationMatrix(1.0f);
+
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.x), glm::vec3(1, 0, 0));
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.y), glm::vec3(0, 1, 0));
+            rotationMatrix = glm::rotate(rotationMatrix, glm::radians(this->rotation.z), glm::vec3(0, 0, 1));
+
+            return glm::normalize(glm::vec3(rotationMatrix * glm::vec4(1, 0, 0, 0)));
+        }
+
+        glm::vec3 getPosition() const{
+            return position;
+        }
 };

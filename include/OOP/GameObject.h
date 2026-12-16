@@ -90,11 +90,11 @@ class GameObject
             }
         }
 
-        void render() {
+        void render(const RenderContext& context) {
             if (!active) return;
 
             for (auto& [type, comp] : components) {
-                comp->render();
+                comp->render(context);
             }
         }
 

@@ -1,15 +1,8 @@
 #pragma once
 
 #include "Renderer/Shader.h"
+#include "Engine/Scene.h"
 #include <glm/glm.hpp>
-
-struct MaterialRenderContext {
-    glm::vec3 viewPosition = glm::vec3(0.0f);
-    glm::vec3 lightPosition = glm::vec3(0.0f);
-    glm::vec3 lightAmbient = glm::vec3(0.0f);
-    glm::vec3 lightDiffuse = glm::vec3(0.0f);
-    glm::vec3 lightSpecular = glm::vec3(0.0f);
-};
 
 class Material {
 private:
@@ -25,5 +18,5 @@ public:
         return shader;
     }
 
-    virtual void bind(const MaterialRenderContext& context) const = 0;
+    virtual void bind(const RenderContext& context) const = 0;
 };

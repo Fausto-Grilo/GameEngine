@@ -7,8 +7,11 @@
 #include "Renderer/Mesh.h"
 #include "Engine/Scene.h"
 #include "OOP/Components/Transform/Transform.h"
+#include "OOP/Components/Camera/CameraMovement.h"
 #include "OOP/Components/Renderer/MeshRenderer.h"
 #include "OOP/Components/Light/Light.h"
+#include "OOP/Components/InputSystem/InputSystem.h"
+#include "OOP/Components/Camera/CameraMovement.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -17,11 +20,11 @@
 #include <iostream>
 #include <memory>
 
-void processInput(GLFWwindow* window) {
-    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+void processInput(GLFWwindow* window, const InputSystem& input) {
+    if (input.isKeyPressed(GLFW_KEY_ESCAPE))
         glfwSetWindowShouldClose(window, true);
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    if (input.isKeyPressed(GLFW_KEY_L)) glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    if (input.isKeyPressed(GLFW_KEY_F)) glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 }
 
 int main() {
@@ -114,35 +117,76 @@ int main() {
     Mesh mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
     Mesh lightMesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
 
+    InputSystem& input = InputSystem::getInstance();
+    input.initialize(window);
+
     Scene scene1;
 
-    GameObject& cube = scene1.createGameObject("Cube");    
-    Transform* cubeTransform = cube.addComponent<Transform>();
-    cubeTransform->position = glm::vec3(-0.8f, -0.2f, 0.0f);
-    cubeTransform->rotation = glm::vec3(-14.0f, 40.0f, 0.0f);
-    cube.addComponent<MeshRenderer>(
-        std::move(mesh),
-        material
-    );
+    auto addCube = [&](const char* name, const glm::vec3& position,
+                       const glm::vec3& scale, const glm::vec3& rotation = glm::vec3(0.0f)) {
+        GameObject& cube = scene1.createGameObject(name);
+        Transform* cubeTransform = cube.getComponent<Transform>();
+        cubeTransform->position = position;
+        cubeTransform->scale = scale;
+        cubeTransform->rotation = rotation;
+        cube.addComponent<MeshRenderer>(
+            Mesh(vertices, sizeof(vertices)/sizeof(float),
+                 indices, sizeof(indices)/sizeof(unsigned int)),
+            material
+        );
+    };
 
-    GameObject& lightObject = scene1.createGameObject("Main Light");
-    Transform* lightTransform = lightObject.addComponent<Transform>();
-    lightTransform->position = glm::vec3(1.2f, 0.8f, 0.5f);
-    lightTransform->scale = glm::vec3(0.2f);
-    Light* light = lightObject.addComponent<Light>();
-    light->ambient = glm::vec3(0.1f);
-    light->diffuse = glm::vec3(1.0f);
-    light->specular = glm::vec3(1.0f);
-    lightObject.addComponent<MeshRenderer>(
-        std::move(lightMesh),
-        lightMaterial
-    );
+    // Shared surfaces reveal how directional, point, and spot lights combine.
+    addCube("Floor",
+            glm::vec3(0.0f, -1.5f, 0.0f),
+            glm::vec3(8.0f, 0.1f, 8.0f));
+    addCube("Cube Left",    glm::vec3(-2.2f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(-10.0f, 25.0f, 0.0f));
+    addCube("Cube Center",  glm::vec3( 0.0f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(  5.0f, 40.0f, 0.0f));
+    addCube("Cube Right",   glm::vec3( 2.2f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(-10.0f,-25.0f, 0.0f));
+    addCube("Cube Back Left",  glm::vec3(-1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f, 15.0f, 0.0f));
+    addCube("Cube Back Right", glm::vec3( 1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f,-15.0f, 0.0f));
+
+    auto addLight = [&](const char* name, LightType type,
+                        const glm::vec3& position, const glm::vec3& rotation,
+                        const glm::vec3& color, float intensity, float range,
+                        float innerCutoff = 12.5f, float outerCutoff = 17.5f) {
+        GameObject& lightObject = scene1.createGameObject(name);
+        Transform* transform = lightObject.getComponent<Transform>();
+        transform->position = position;
+        transform->rotation = rotation;
+        transform->scale = glm::vec3(0.12f);
+        Light* light = lightObject.addComponent<Light>();
+        light->type = type;
+        light->ambient = glm::vec3(0.015f);
+        light->diffuse = color;
+        light->specular = color;
+        light->intensity = intensity;
+        light->range = range;
+        light->innerCutoff = innerCutoff;
+        light->outerCutoff = outerCutoff;
+        lightObject.addComponent<MeshRenderer>(
+            Mesh(vertices, sizeof(vertices)/sizeof(float),
+                 indices, sizeof(indices)/sizeof(unsigned int)),
+            lightMaterial
+        );
+    };
+
+    addLight("Blue Directional Light", LightType::Directional,
+             glm::vec3(3.0f, 3.5f, 1.5f), glm::vec3(-45.0f, 45.0f, 0.0f),
+             glm::vec3(0.35f, 0.45f, 1.0f), 0.8f, 50.0f);
+    addLight("Red Point Light", LightType::Point,
+             glm::vec3(-2.2f, 1.3f, 0.8f), glm::vec3(0.0f),
+             glm::vec3(1.0f, 0.22f, 0.12f), 2.2f, 8.0f);
+    addLight("Green Spot Light", LightType::Spot,
+             glm::vec3(1.2f, 3.0f, 2.0f), glm::vec3(-51.0f, 25.0f, 0.0f),
+             glm::vec3(0.2f, 1.0f, 0.35f), 2.5f, 12.0f, 17.0f, 30.0f);
 
     GameObject& cameraObject = scene1.createGameObject("Main Camera");
 
-    cameraObject.addComponent<Transform>()->position = glm::vec3(0.0f, 0.0f, 3.0f);
+    cameraObject.getComponent<Transform>()->position = glm::vec3(0.0f, 1.2f, 6.0f);
 
     Camera* camera = cameraObject.addComponent<Camera>();
+    cameraObject.addComponent<CameraMovement>();
 
     scene1.setMainCamera(camera);
 
@@ -159,11 +203,10 @@ int main() {
 
         lastFrame = currentFrame;
 
-        processInput(window);
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+        processInput(window, input);
+        glClearColor(0.01f, 0.015f, 0.025f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        
         scene1.update(dt);
         scene1.render();
         

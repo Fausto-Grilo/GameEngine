@@ -1,6 +1,8 @@
 #pragma once
 
+        
 class GameObject;
+struct RenderContext;
 
 class Component {
 private:
@@ -25,6 +27,6 @@ public:
 
     virtual void start() {}
     virtual void update(float dt) {}
-    virtual void render() {}
+    virtual void render(const RenderContext& context) {}
 
 };

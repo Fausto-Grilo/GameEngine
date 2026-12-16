@@ -90,17 +90,11 @@ public:
 
     }
 
-    void render() override {
+    void render(const RenderContext& context) override {
         if (!transform || !material || !material->getShader() || transformLoc == -1)
             return;
 
-        Light* light = scene->getMainLight();
-        MaterialRenderContext context;
-        context.viewPosition = scene->getMainCamera()->getPosition();
-        context.lightPosition = light ? light->getPosition() : glm::vec3(0.0f);
-        context.lightAmbient = light ? light->ambient : glm::vec3(0.0f);
-        context.lightDiffuse = light ? light->diffuse : glm::vec3(0.0f);
-        context.lightSpecular = light ? light->specular : glm::vec3(0.0f);
+        
 
         material->bind(context);
         updateUniforms();
