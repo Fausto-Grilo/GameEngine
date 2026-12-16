@@ -87,6 +87,8 @@ public:
         reference.addComponent<Transform>();
 
         gameObjects.push_back(std::move(gameObject));
+        if (started)
+            reference.start();
 
         return reference;
     }

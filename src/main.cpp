@@ -212,6 +212,17 @@ int main() {
         );
     };
 
+    GameObject& cube2 = scene1.createGameObject("Joca");
+        Transform* cubeTransform = cube2.getComponent<Transform>();
+        cubeTransform->setPosition(glm::vec3(3));
+        cubeTransform->setScale(glm::vec3(4));
+        cubeTransform->setRotation(glm::vec3(0));
+        cube2.addComponent<MeshRenderer>(
+            Mesh(vertices, sizeof(vertices)/sizeof(float),
+                 indices, sizeof(indices)/sizeof(unsigned int)),
+            material
+        );
+
     // Shared surfaces reveal how directional, point, and spot lights combine.
     addCube("Floor",
             glm::vec3(0.0f, -1.5f, 0.0f),
@@ -221,6 +232,18 @@ int main() {
     addCube("Cube Right",   glm::vec3( 2.2f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(-10.0f,-25.0f, 0.0f));
     addCube("Cube Back Left",  glm::vec3(-1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f, 15.0f, 0.0f));
     addCube("Cube Back Right", glm::vec3( 1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f,-15.0f, 0.0f));
+
+    std::shared_ptr<PhongMaterial> brightCubeMaterial = std::make_shared<PhongMaterial>(
+        &shader,
+        nullptr,
+        nullptr,
+        glm::vec3(0.15f, 0.08f, 0.03f),
+        64.0f,
+        glm::vec3(1.0f, 0.35f, 0.05f),
+        glm::vec3(1.0f)
+    );
+
+    
 
     auto addLight = [&](const char* name, LightType type,
                         const glm::vec3& position, const glm::vec3& rotation,
@@ -269,6 +292,8 @@ int main() {
     float lastFrame = 0.0f;
     scene1.start();
 
+    bool done = false;
+
     while (!glfwWindowShouldClose(window)) {
 
 
@@ -282,8 +307,29 @@ int main() {
         glClearColor(0.01f, 0.015f, 0.025f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+        for(int i = 0; i < 4; i++){
+            if(i == 3 && !done){
+                GameObject& newCube = scene1.createGameObject("newCube");
+                Transform* newCubeTransform = newCube.getComponent<Transform>();
+                newCubeTransform->setPosition(glm::vec3(3.0f, -0.25f, 1.5f));
+                newCubeTransform->setScale(glm::vec3(1.4f));
+                newCubeTransform->setRotation(glm::vec3(25.0f, 35.0f, 10.0f));
+                newCube.addComponent<MeshRenderer>(
+                    Mesh(vertices, sizeof(vertices)/sizeof(float),
+                        indices, sizeof(indices)/sizeof(unsigned int)),
+                    brightCubeMaterial
+                );
+
+                done = true;
+            }
+        }
+
+        
+
         scene1.update(dt);
         scene1.render(windowObj.getAspectRatio());
+
+
         
 
         glfwSwapBuffers(window);

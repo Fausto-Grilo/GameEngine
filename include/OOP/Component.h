@@ -13,6 +13,10 @@ public:
 
     virtual ~Component() = default;
 
+    virtual int getExecutionPriority() const {
+        return 0;
+    }
+
     void setGameObject(GameObject* object) {
         gameObject = object;
     }

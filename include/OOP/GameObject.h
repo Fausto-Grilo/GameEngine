@@ -1,138 +1,438 @@
+
 #pragma once
+
 #include <memory>
 #include <string>
 #include <utility>
 #include <typeindex>
-#include <type_traits>
 #include <unordered_map>
+#include <deque>
+#include <vector>
+#include <algorithm>
 
 #include "Component.h"
 
 class Scene;
 
-class GameObject
-{
-    private:
-        std::unordered_map<std::type_index, std::unique_ptr<Component>> components;
-        using ComponentChangeCallback = void (*)(GameObject&, std::type_index, bool);
-        ComponentChangeCallback componentChangeCallback = nullptr;
+struct ComponentCommand {
 
-        void notifyComponentChanged(std::type_index type, bool added) {
-            if (componentChangeCallback)
-                componentChangeCallback(*this, type, added);
-        }
+    enum class Type {
+        Add,
+        Remove
+    };
 
-        void setComponentChangeCallback(ComponentChangeCallback callback) {
-            componentChangeCallback = callback;
-        }
+    Type type;
+    std::type_index componentType;
+    std::unique_ptr<Component> component;
 
-        friend class Scene;
+    ComponentCommand(
+        Type type,
+        std::type_index componentType,
+        std::unique_ptr<Component> component = nullptr
+    )
+        : type(type),
+          componentType(componentType),
+          component(std::move(component)) {}
+};
 
-    public:
+class GameObject {
 
-        Scene* scene = nullptr;
+private:
+
+    bool hasStarted = false;
+
+    // Component ownership
+    std::unordered_map<
+        std::type_index,
+        std::unique_ptr<Component>
+    > components;
+
+    // Component execution order
+    std::vector<Component*> orderedComponents;
+
+    bool componentsDirty = false;
+
+    // Deferred component operations
+    bool isIteratingComponents = false;
+    std::deque<ComponentCommand> pendingCommands;
+
+    // Scene notification
+    using ComponentChangeCallback =
+        void (*)(GameObject&, std::type_index, bool);
+
+    ComponentChangeCallback componentChangeCallback = nullptr;
+
+    void notifyComponentChanged(
+        std::type_index type,
+        bool added
+    ) {
+        if (componentChangeCallback)
+            componentChangeCallback(*this, type, added);
+    }
+
+    void setComponentChangeCallback(
+        ComponentChangeCallback callback
+    ) {
+        componentChangeCallback = callback;
+    }
+
+    friend class Scene;
 
 
-        std::string name;
-        bool active = true;
+    // --------------------------------------------------
+    // Component ordering
+    // --------------------------------------------------
 
-        explicit GameObject(std::string objName = "Game Object"): name(std::move(objName)){}
-        ~GameObject() = default;
+    void sortComponents() {
 
-        template <typename T, typename... Args>
-        T* addComponent(Args&&... args) {
+        std::stable_sort(
+            orderedComponents.begin(),
+            orderedComponents.end(),
+            [](const Component* a, const Component* b) {
 
-            auto type = std::type_index(typeid(T));
-
-            auto it = components.find(type);
-
-            if (it != components.end()) {
-                return static_cast<T*>(it->second.get());
+                return a->getExecutionPriority()
+                     < b->getExecutionPriority();
             }
+        );
 
-            auto comp = std::make_unique<T>(
-                std::forward<Args>(args)...
-            );
+        componentsDirty = false;
+    }
 
-            comp->setGameObject(this);
+    void ensureComponentOrder() {
 
-            T* rawPtr = comp.get();
+        if (componentsDirty)
+            sortComponents();
+    }
 
-            components.emplace(
-                std::type_index(typeid(T)),
+
+    // --------------------------------------------------
+    // Component storage
+    // --------------------------------------------------
+
+    void storeComponent(
+        std::type_index type,
+        std::unique_ptr<Component> component
+    ) {
+
+        auto [it, inserted] = components.emplace(
+            type,
+            std::move(component)
+        );
+
+        if (!inserted)
+            return;
+
+        orderedComponents.push_back(it->second.get());
+
+        componentsDirty = true;
+
+        notifyComponentChanged(type, true);
+
+        if (hasStarted) {
+
+            bool wasIterating = isIteratingComponents;
+            isIteratingComponents = true;
+
+            it->second->start();
+
+            isIteratingComponents = wasIterating;
+        }
+    }
+
+    bool eraseComponent(std::type_index type) {
+
+        auto it = components.find(type);
+
+        if (it == components.end())
+            return false;
+
+        Component* component = it->second.get();
+
+        orderedComponents.erase(
+            std::remove(
+                orderedComponents.begin(),
+                orderedComponents.end(),
+                component
+            ),
+            orderedComponents.end()
+        );
+
+        components.erase(it);
+
+        componentsDirty = true;
+
+        notifyComponentChanged(type, false);
+
+        return true;
+    }
+
+
+    // --------------------------------------------------
+    // Deferred commands
+    // --------------------------------------------------
+
+    void processPendingCommands() {
+
+        while (!pendingCommands.empty()) {
+
+            ComponentCommand command =
+                std::move(pendingCommands.front());
+
+            pendingCommands.pop_front();
+
+            switch (command.type) {
+
+                case ComponentCommand::Type::Add: {
+
+                    storeComponent(
+                        command.componentType,
+                        std::move(command.component)
+                    );
+
+                    break;
+                }
+
+                case ComponentCommand::Type::Remove: {
+
+                    eraseComponent(command.componentType);
+
+                    break;
+                }
+            }
+        }
+    }
+
+
+public:
+
+    Scene* scene = nullptr;
+
+    std::string name;
+    bool active = true;
+
+    explicit GameObject(
+        std::string objName = "Game Object"
+    )
+        : name(std::move(objName)) {}
+
+    ~GameObject() = default;
+
+
+    // --------------------------------------------------
+    // Add component
+    // --------------------------------------------------
+
+    template <typename T, typename... Args>
+    T* addComponent(Args&&... args) {
+
+        const auto type = std::type_index(typeid(T));
+
+        // Check existing components
+        auto it = components.find(type);
+
+        if (it != components.end()) {
+            return static_cast<T*>(it->second.get());
+        }
+
+        // Check pending additions
+        for (auto& command : pendingCommands) {
+
+            if (
+                command.type == ComponentCommand::Type::Add &&
+                command.componentType == type
+            ) {
+                return static_cast<T*>(command.component.get());
+            }
+        }
+
+        auto comp = std::make_unique<T>(
+            std::forward<Args>(args)...
+        );
+
+        comp->setGameObject(this);
+
+        T* rawPtr = comp.get();
+
+        if (isIteratingComponents) {
+
+            pendingCommands.emplace_back(
+                ComponentCommand::Type::Add,
+                type,
                 std::move(comp)
             );
 
-            notifyComponentChanged(type, true);
-            return rawPtr;
+        } else {
+
+            storeComponent(type, std::move(comp));
+
+            processPendingCommands();
+
         }
 
-        template <typename T>
-        bool removeComponent() {
-            const auto type = std::type_index(typeid(T));
-            const auto it = components.find(type);
-            if (it == components.end())
-                return false;
+        return rawPtr;
+    }
 
-            components.erase(it);
-            notifyComponentChanged(type, false);
-            return true;
+
+    // --------------------------------------------------
+    // Remove component
+    // --------------------------------------------------
+
+    template <typename T>
+    bool removeComponent() {
+
+        const auto type = std::type_index(typeid(T));
+
+        const auto it = components.find(type);
+
+        if (it == components.end())
+            return false;
+
+        if (isIteratingComponents) {
+
+            pendingCommands.emplace_back(
+                ComponentCommand::Type::Remove,
+                type
+            );
+
+        } else {
+
+            eraseComponent(type);
         }
 
+        return true;
+    }
 
 
-        template <typename T>
-        T* getComponent() {
-            auto it = components.find(std::type_index(typeid(T)));
-            if (it != components.end()) {
-                return static_cast<T*>(it->second.get());
-            }
-            return nullptr;
+    // --------------------------------------------------
+    // Get component
+    // --------------------------------------------------
+
+    template <typename T>
+    T* getComponent() {
+
+        auto it = components.find(
+            std::type_index(typeid(T))
+        );
+
+        if (it != components.end()) {
+            return static_cast<T*>(it->second.get());
         }
 
-        template <typename T>
-        const T* getComponent() const {
+        return nullptr;
+    }
 
-            auto it = components.find(std::type_index(typeid(T)));
+    template <typename T>
+    const T* getComponent() const {
 
-            if (it != components.end())
-                return static_cast<const T*>(it->second.get());
-            
-            return nullptr;
+        auto it = components.find(
+            std::type_index(typeid(T))
+        );
+
+        if (it != components.end()) {
+            return static_cast<const T*>(it->second.get());
         }
 
+        return nullptr;
+    }
 
-        void start(){
-            if (!active) return;
-            for (auto& [type, comp] : components) {
-                comp->start();
-            }
+
+    // --------------------------------------------------
+    // Start
+    // --------------------------------------------------
+
+    void start() {
+
+        if (!active || hasStarted)
+            return;
+
+        ensureComponentOrder();
+
+        hasStarted = true;
+        isIteratingComponents = true;
+
+        for (Component* comp : orderedComponents) {
+            comp->start();
         }
 
-        void update(float dt) {
-            if (!active) return;
-            for (auto& [type, comp] : components) {
-                comp->update(dt);
-            }
+        isIteratingComponents = false;
+
+        processPendingCommands();
+    }
+
+
+    // --------------------------------------------------
+    // Update
+    // --------------------------------------------------
+
+    void update(float dt) {
+
+        if (!active)
+            return;
+
+        ensureComponentOrder();
+
+        isIteratingComponents = true;
+
+        for (Component* comp : orderedComponents) {
+            comp->update(dt);
         }
 
-        void render(const RenderContext& context) {
-            if (!active) return;
+        isIteratingComponents = false;
 
-            for (auto& [type, comp] : components) {
+        processPendingCommands();
+    }
+
+
+    // --------------------------------------------------
+    // Render
+    // --------------------------------------------------
+
+    void render(const RenderContext& context) {
+
+        if (!active)
+            return;
+
+        ensureComponentOrder();
+
+        isIteratingComponents = true;
+
+        for (Component* comp : orderedComponents) {
+            comp->render(context);
+        }
+
+        isIteratingComponents = false;
+
+        processPendingCommands();
+    }
+
+
+    // --------------------------------------------------
+    // Render except
+    // --------------------------------------------------
+
+    template <typename T>
+    void renderExcept(const RenderContext& context) {
+
+        if (!active)
+            return;
+
+        ensureComponentOrder();
+
+        const auto excludedType =
+            std::type_index(typeid(T));
+
+        isIteratingComponents = true;
+
+        for (Component* comp : orderedComponents) {
+
+            if (std::type_index(typeid(*comp)) != excludedType) {
                 comp->render(context);
             }
         }
 
-        template <typename T>
-        void renderExcept(const RenderContext& context) {
-            if (!active) return;
+        isIteratingComponents = false;
 
-            const auto excludedType = std::type_index(typeid(T));
-            for (auto& [type, comp] : components) {
-                if (type != excludedType)
-                    comp->render(context);
-            }
-        }
+        processPendingCommands();
+    }
 
 };
