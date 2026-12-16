@@ -1,5 +1,8 @@
 #pragma once
 
+#include <algorithm>
+#include <cstddef>
+#include <iostream>
 #include <vector>
 #include <memory>
 
@@ -45,8 +48,22 @@ private:
     Camera* mainCamera = nullptr;
     
     std::vector<std::unique_ptr<GameObject>> gameObjects;
+    std::vector<GameObject*> lightGameObjects;
 
     bool started = false;
+
+    static void onComponentChanged(GameObject& gameObject, std::type_index type, bool added) {
+        if (type != std::type_index(typeid(Light)) || !gameObject.scene)
+            return;
+
+        auto& lightObjects = gameObject.scene->lightGameObjects;
+        const auto it = std::find(lightObjects.begin(), lightObjects.end(), &gameObject);
+
+        if (added && it == lightObjects.end())
+            lightObjects.push_back(&gameObject);
+        else if (!added && it != lightObjects.end())
+            lightObjects.erase(it);
+    }
 
 public:
 
@@ -65,11 +82,11 @@ public:
         auto gameObject = std::make_unique<GameObject>(name);
 
         GameObject& reference = *gameObject;
+        reference.scene = this;
+        reference.setComponentChangeCallback(&Scene::onComponentChanged);
         reference.addComponent<Transform>();
 
         gameObjects.push_back(std::move(gameObject));
-
-        reference.scene = this;
 
         return reference;
     }
@@ -104,50 +121,5 @@ public:
         }
     }
 
-    void render() {
-
-    RenderContext context;
-
-    // Camera
-    context.view = mainCamera->getViewMatrix();
-    context.projection = mainCamera->getProjectionMatrix();
-    context.cameraPosition = mainCamera->getPosition();
-
-    // Lights
-    for (auto& gameObject : gameObjects) {
-
-        if (!gameObject->active)
-            continue;
-
-        Light* light = gameObject->getComponent<Light>();
-
-        if (light == nullptr)
-            continue;
-
-        Transform* transform =
-            gameObject->getComponent<Transform>();
-
-        LightData data;
-
-        data.type = light->getType();
-        data.position = transform->getPosition();
-        data.direction = transform->getForward();
-        data.ambient = light->getAmbient();
-        data.diffuse = light->getDiffuse();
-        data.specular = light->getSpecular();
-        data.intensity = light->intensity;
-        data.range = light->range;
-        data.innerCutoff = light->innerCutoff;
-        data.outerCutoff = light->outerCutoff;
-
-        context.lights.push_back(data);
-    }
-
-    // Render GameObjects
-    for (auto& gameObject : gameObjects) {
-
-        if (gameObject->active)
-            gameObject->render(context);
-    }
-}
+    void render(float aspectRatio);
 };

@@ -16,5 +16,7 @@ public:
     Texture(Texture&& other) noexcept;
     Texture& operator=(Texture&& other) noexcept;
 
+    bool loaded() const { return ID != 0; }
+
     void bind(unsigned int slot = 0) const;
 };

@@ -12,7 +12,6 @@
 #include <iostream>
 #include <memory>
 
-class Scene;
 class MeshRenderer : public Component {
 
 private:
@@ -25,13 +24,11 @@ private:
 
     Transform* transform = nullptr;
 
-    Scene* scene = nullptr;
-
-    void updateUniforms() {
+    void updateUniforms(const RenderContext& context) {
+        if (!transform)
+            return;
 
         glm::mat4 model = transform->getTransformMatrix();
-        glm::mat4 view = scene->getMainCamera()->getViewMatrix();
-        glm::mat4 projection = scene->getMainCamera()->getProjectionMatrix();
 
         glUniformMatrix4fv(
             transformLoc,
@@ -43,13 +40,13 @@ private:
             viewLoc,
             1,
             GL_FALSE,
-            glm::value_ptr(view)
+            glm::value_ptr(context.view)
         );
         glUniformMatrix4fv(
             projectionLoc,
             1,
             GL_FALSE,
-            glm::value_ptr(projection)
+            glm::value_ptr(context.projection)
         );
 
 
@@ -65,10 +62,13 @@ public:
         : mesh(std::move(mesh)),
           material(std::move(material)) {}
 
+    bool isReady() const {
+        return transform && material && material->getShader() && transformLoc != -1;
+    }
+
     void start() override {
 
         transform = getGameObject()->getComponent<Transform>();
-        scene = getGameObject()->scene;
 
         if (!material || !material->getShader()) {
             std::cerr << "MeshRenderer requires a material with a shader\n";
@@ -90,14 +90,19 @@ public:
 
     }
 
-    void render(const RenderContext& context) override {
-        if (!transform || !material || !material->getShader() || transformLoc == -1)
+    void renderWithBoundMaterial(const RenderContext& context) {
+        if (!isReady())
             return;
 
-        
+        updateUniforms(context);
+        mesh.draw();
+    }
+
+    void render(const RenderContext& context) override {
+        if (!isReady())
+            return;
 
         material->bind(context);
-        updateUniforms();
-        mesh.draw();
+        renderWithBoundMaterial(context);
     }
 };

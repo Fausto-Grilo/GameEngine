@@ -1,14 +1,10 @@
 #include "Engine/Window.h"
+#include <iostream>
 #include <glad/glad.h>
 
-Window* Window::instance = nullptr;
-
 Window& Window::getInstance() {
-    if (instance == nullptr) {
-        instance = new Window();
-    }
-
-    return *instance;
+    static Window instance;
+    return instance;
 }
 
 Window::Window() : width(800), height(600) {}
@@ -18,6 +14,8 @@ void Window::create(int width, int height, const char* title) {
     this->height = height;
 
     window = glfwCreateWindow(width, height, title, nullptr, nullptr);
+
+    if (!window) { std::cerr << "Failed to create GLFW window\n"; return; }
 
     glfwSetWindowUserPointer(window, this);
 

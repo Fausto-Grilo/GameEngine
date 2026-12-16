@@ -14,6 +14,19 @@ class GameObject
 {
     private:
         std::unordered_map<std::type_index, std::unique_ptr<Component>> components;
+        using ComponentChangeCallback = void (*)(GameObject&, std::type_index, bool);
+        ComponentChangeCallback componentChangeCallback = nullptr;
+
+        void notifyComponentChanged(std::type_index type, bool added) {
+            if (componentChangeCallback)
+                componentChangeCallback(*this, type, added);
+        }
+
+        void setComponentChangeCallback(ComponentChangeCallback callback) {
+            componentChangeCallback = callback;
+        }
+
+        friend class Scene;
 
     public:
 
@@ -50,7 +63,20 @@ class GameObject
                 std::move(comp)
             );
 
+            notifyComponentChanged(type, true);
             return rawPtr;
+        }
+
+        template <typename T>
+        bool removeComponent() {
+            const auto type = std::type_index(typeid(T));
+            const auto it = components.find(type);
+            if (it == components.end())
+                return false;
+
+            components.erase(it);
+            notifyComponentChanged(type, false);
+            return true;
         }
 
 
@@ -95,6 +121,17 @@ class GameObject
 
             for (auto& [type, comp] : components) {
                 comp->render(context);
+            }
+        }
+
+        template <typename T>
+        void renderExcept(const RenderContext& context) {
+            if (!active) return;
+
+            const auto excludedType = std::type_index(typeid(T));
+            for (auto& [type, comp] : components) {
+                if (type != excludedType)
+                    comp->render(context);
             }
         }
 

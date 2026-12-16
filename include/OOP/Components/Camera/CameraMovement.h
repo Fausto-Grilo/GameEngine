@@ -9,17 +9,22 @@
 
 class CameraMovement final : public Component {
 private:
+    InputSource& input;
     float moveSpeed;
     float mouseSensitivity;
     glm::dvec2 lastMousePosition = glm::dvec2(0.0);
     bool hasLastMousePosition = false;
 
 public:
-    explicit CameraMovement(float moveSpeed = 5.0f, float mouseSensitivity = 0.1f)
-        : moveSpeed(moveSpeed), mouseSensitivity(mouseSensitivity) {}
+    explicit CameraMovement(
+        InputSource& input,
+        float moveSpeed = 5.0f,
+        float mouseSensitivity = 0.1f
+    ) : input(input),
+        moveSpeed(moveSpeed),
+        mouseSensitivity(mouseSensitivity) {}
 
     void start() override {
-        InputSystem& input = InputSystem::getInstance();
         input.setCursorCaptured(true);
         lastMousePosition = input.getMousePosition();
         hasLastMousePosition = true;
@@ -34,16 +39,17 @@ public:
         if (!transform)
             return;
 
-        const InputSystem& input = InputSystem::getInstance();
         const glm::dvec2 mousePosition = input.getMousePosition();
         if (hasLastMousePosition) {
             const glm::dvec2 mouseDelta = mousePosition - lastMousePosition;
-            transform->rotation.y -= static_cast<float>(mouseDelta.x) * mouseSensitivity;
-            transform->rotation.x = glm::clamp(
-                transform->rotation.x - static_cast<float>(mouseDelta.y) * mouseSensitivity,
+            glm::vec3 rotation = transform->getRotation();
+            rotation.y -= static_cast<float>(mouseDelta.x) * mouseSensitivity;
+            rotation.x = glm::clamp(
+                rotation.x - static_cast<float>(mouseDelta.y) * mouseSensitivity,
                 -89.0f,
                 89.0f
             );
+            transform->setRotation(rotation);
         }
         lastMousePosition = mousePosition;
         hasLastMousePosition = true;
@@ -69,6 +75,8 @@ public:
 
         const float movementLength = glm::length(movement);
         if (movementLength > 0.0f)
-            transform->position += movement / movementLength * moveSpeed * dt;
+            transform->setPosition(
+                transform->getPosition() + movement / movementLength * moveSpeed * dt
+            );
     }
 };

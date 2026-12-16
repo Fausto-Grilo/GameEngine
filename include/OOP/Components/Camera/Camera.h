@@ -1,8 +1,8 @@
 #pragma once
 
 #include "OOP/Component.h"
-#include "OOP/GameObject.h"
 #include "OOP/Components/Transform/Transform.h"
+#include "OOP/GameObject.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -25,11 +25,7 @@ public:
           nearPlane(nearPlane),
           farPlane(farPlane) {}
 
-    glm::mat4 getProjectionMatrix() const {
-
-        float aspectRatio = Window::getInstance().getAspectRatio();
-
-
+    glm::mat4 getProjectionMatrix(float aspectRatio) const {
         return glm::perspective(
             glm::radians(fov),
             aspectRatio,
@@ -45,7 +41,7 @@ public:
         if (!object)
             return glm::mat4(1.0f);
             
-        const Transform* transform = getGameObject()->getComponent<Transform>();
+        const Transform* transform = object->getComponent<Transform>();
 
         if (!transform)
             return glm::mat4(1.0f);
@@ -59,7 +55,7 @@ public:
             return glm::vec3(0.0f);
 
         const Transform* transform = object->getComponent<Transform>();
-        return transform ? transform->position : glm::vec3(0.0f);
+        return transform ? transform->getPosition() : glm::vec3(0.0f);
     }
     
 };

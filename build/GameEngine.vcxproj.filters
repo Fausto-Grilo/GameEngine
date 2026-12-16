@@ -4,6 +4,9 @@
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Engine\Scene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\faust\Desktop\Eu\Aprender\GameEngine\src\Engine\Window.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

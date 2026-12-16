@@ -14,8 +14,6 @@ private:
     Window(const Window&) = delete;
     Window& operator=(const Window&) = delete;
 
-    static Window* instance;
-
     static void framebufferSizeCallback(
         GLFWwindow* window,
         int width,

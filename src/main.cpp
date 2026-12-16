@@ -1,3 +1,14 @@
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#elif defined(__APPLE__)
+#include <mach-o/dyld.h>
+#else
+#include <unistd.h>
+#endif
+
 #include "Engine/Window.h"
 #include "Renderer/Shader.h"
 #include "Renderer/Texture.h"
@@ -19,8 +30,48 @@
 
 #include <iostream>
 #include <memory>
+#include <cstdint>
+#include <filesystem>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
-void processInput(GLFWwindow* window, const InputSystem& input) {
+namespace {
+
+std::filesystem::path getExecutableDirectory() {
+#if defined(_WIN32)
+    std::vector<wchar_t> path(32768);
+    const DWORD length = GetModuleFileNameW(
+        nullptr,
+        path.data(),
+        static_cast<DWORD>(path.size())
+    );
+    if (length == 0 || length >= path.size())
+        throw std::runtime_error("Unable to resolve executable path");
+    return std::filesystem::path(std::wstring(path.data(), length)).parent_path();
+#elif defined(__APPLE__)
+    std::uint32_t length = 0;
+    _NSGetExecutablePath(nullptr, &length);
+    std::vector<char> path(length);
+    if (_NSGetExecutablePath(path.data(), &length) != 0)
+        throw std::runtime_error("Unable to resolve executable path");
+    return std::filesystem::absolute(path.data()).parent_path();
+#else
+    std::vector<char> path(4096);
+    ssize_t length = 0;
+    while ((length = readlink("/proc/self/exe", path.data(), path.size())) ==
+           static_cast<ssize_t>(path.size())) {
+        path.resize(path.size() * 2);
+    }
+    if (length < 0)
+        throw std::runtime_error("Unable to resolve executable path");
+    return std::filesystem::path(std::string(path.data(), length)).parent_path();
+#endif
+}
+
+}
+
+void processInput(GLFWwindow* window, const InputSource& input) {
     if (input.isKeyPressed(GLFW_KEY_ESCAPE))
         glfwSetWindowShouldClose(window, true);
     if (input.isKeyPressed(GLFW_KEY_L)) glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -29,19 +80,30 @@ void processInput(GLFWwindow* window, const InputSystem& input) {
 
 int main() {
     if (!glfwInit()) return -1;
+    struct GlfwTermination {
+        ~GlfwTermination() {
+            glfwTerminate();
+        }
+    } glfwTermination;
+
     Window& windowObj = Window::getInstance();
     windowObj.create(800, 600, "My Game");
 
     GLFWwindow* window = windowObj.getNativeWindow();
-    if (!window) {
-        glfwTerminate();
+    if (!window)
         return -1;
-    }
 
     glfwMakeContextCurrent(window);
 
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        glfwTerminate();
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+        return -1;
+
+    std::filesystem::path assetDirectory;
+    try {
+        assetDirectory = getExecutableDirectory() / "assets";
+    } catch (const std::exception& error) {
+        std::cerr << "Failed to locate assets relative to executable: "
+                  << error.what() << '\n';
         return -1;
     }
 
@@ -104,10 +166,25 @@ int main() {
         20, 22, 21,   20, 23, 22
     };
 
-    Shader shader("assets/shaders/shader.vs", "assets/shaders/shader.fs");
-    Shader lightShader("assets/shaders/shader.vs", "assets/shaders/light.fs");
-    Texture diffuseTexture("assets/images/container2.png", false);
-    Texture specularTexture("assets/images/container2_specular.png", false);
+    const std::string vertexShaderPath = (assetDirectory / "shaders" / "shader.vs").string();
+    const std::string fragmentShaderPath = (assetDirectory / "shaders" / "shader.fs").string();
+    const std::string lightFragmentShaderPath = (assetDirectory / "shaders" / "light.fs").string();
+    Shader shader(vertexShaderPath.c_str(), fragmentShaderPath.c_str());
+    Shader lightShader(vertexShaderPath.c_str(), lightFragmentShaderPath.c_str());
+    if (!shader.isValid() || !lightShader.isValid()) {
+        std::cerr << "ERROR::SHADER::INITIALIZATION_FAILED under "
+                  << assetDirectory.string() << '\n';
+        return -1;
+    }
+    const std::string diffuseTexturePath = (assetDirectory / "images" / "container2.png").string();
+    const std::string specularTexturePath = (assetDirectory / "images" / "container2_specular.png").string();
+    Texture diffuseTexture(diffuseTexturePath.c_str(), false);
+    Texture specularTexture(specularTexturePath.c_str(), false);
+    if (!diffuseTexture.loaded() || !specularTexture.loaded()) {
+        std::cerr << "ERROR::TEXTURE::INITIALIZATION_FAILED under "
+                  << assetDirectory.string() << '\n';
+        return -1;
+    }
     std::shared_ptr<Material> material = std::make_shared<PhongMaterial>(
         &shader,
         &diffuseTexture,
@@ -117,8 +194,7 @@ int main() {
     Mesh mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
     Mesh lightMesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
 
-    InputSystem& input = InputSystem::getInstance();
-    input.initialize(window);
+    InputSystem input(window);
 
     Scene scene1;
 
@@ -126,9 +202,9 @@ int main() {
                        const glm::vec3& scale, const glm::vec3& rotation = glm::vec3(0.0f)) {
         GameObject& cube = scene1.createGameObject(name);
         Transform* cubeTransform = cube.getComponent<Transform>();
-        cubeTransform->position = position;
-        cubeTransform->scale = scale;
-        cubeTransform->rotation = rotation;
+        cubeTransform->setPosition(position);
+        cubeTransform->setScale(scale);
+        cubeTransform->setRotation(rotation);
         cube.addComponent<MeshRenderer>(
             Mesh(vertices, sizeof(vertices)/sizeof(float),
                  indices, sizeof(indices)/sizeof(unsigned int)),
@@ -152,18 +228,17 @@ int main() {
                         float innerCutoff = 12.5f, float outerCutoff = 17.5f) {
         GameObject& lightObject = scene1.createGameObject(name);
         Transform* transform = lightObject.getComponent<Transform>();
-        transform->position = position;
-        transform->rotation = rotation;
-        transform->scale = glm::vec3(0.12f);
+        transform->setPosition(position);
+        transform->setRotation(rotation);
+        transform->setScale(glm::vec3(0.12f));
         Light* light = lightObject.addComponent<Light>();
-        light->type = type;
-        light->ambient = glm::vec3(0.015f);
-        light->diffuse = color;
-        light->specular = color;
-        light->intensity = intensity;
-        light->range = range;
-        light->innerCutoff = innerCutoff;
-        light->outerCutoff = outerCutoff;
+        light->setType(type);
+        light->setAmbient(glm::vec3(0.015f));
+        light->setDiffuse(color);
+        light->setSpecular(color);
+        light->setIntensity(intensity);
+        light->setRange(range);
+        light->setSpotCutoffs(innerCutoff, outerCutoff);
         lightObject.addComponent<MeshRenderer>(
             Mesh(vertices, sizeof(vertices)/sizeof(float),
                  indices, sizeof(indices)/sizeof(unsigned int)),
@@ -183,10 +258,10 @@ int main() {
 
     GameObject& cameraObject = scene1.createGameObject("Main Camera");
 
-    cameraObject.getComponent<Transform>()->position = glm::vec3(0.0f, 1.2f, 6.0f);
+    cameraObject.getComponent<Transform>()->setPosition(glm::vec3(0.0f, 1.2f, 6.0f));
 
     Camera* camera = cameraObject.addComponent<Camera>();
-    cameraObject.addComponent<CameraMovement>();
+    cameraObject.addComponent<CameraMovement>(input);
 
     scene1.setMainCamera(camera);
 
@@ -208,7 +283,7 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         scene1.update(dt);
-        scene1.render();
+        scene1.render(windowObj.getAspectRatio());
         
 
         glfwSwapBuffers(window);

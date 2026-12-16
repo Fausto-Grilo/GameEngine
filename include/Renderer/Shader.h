@@ -6,15 +6,17 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <unordered_map>
 
 
 class Shader
 {
 public:
     // the program ID
-    unsigned int ID;
+    unsigned int ID = 0;
     // constructor reads and builds the shader
     Shader(const char* vertexPath, const char* fragmentPath);
+    bool isValid() const { return ID != 0; }
     // use/activate the shader
     void use();
     // utility uniform functions
@@ -27,5 +29,8 @@ public:
 
 
     unsigned int getID() const { return ID; }
+
+private:
+    mutable std::unordered_map<std::string, int> uniformLocationCache;
 };
 #endif

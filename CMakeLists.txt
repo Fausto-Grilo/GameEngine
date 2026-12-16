@@ -34,6 +34,7 @@ find_package(OpenGL REQUIRED)
 # Create executable with Engine sources
 add_executable(GameEngine
     src/main.cpp
+    src/Engine/Scene.cpp
     src/Engine/Window.cpp
     src/Renderer/Shader.cpp
     src/Renderer/Texture.cpp
@@ -59,4 +60,11 @@ endif()
 # Set output directory for easier debugging
 set_target_properties(GameEngine PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
+)
+
+add_custom_command(TARGET GameEngine POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:GameEngine>/assets"
+    VERBATIM
 )
