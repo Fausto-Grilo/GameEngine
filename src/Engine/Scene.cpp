@@ -3,11 +3,14 @@
 
 #include <unordered_map>
 
-void Scene::render(float aspectRatio) {
-    if (!mainCamera)
-        return;
-
+RenderContext Scene::buildRenderContext(float aspectRatio) const {
     RenderContext context;
+    context.view = glm::mat4(1.0f);
+    context.projection = glm::mat4(1.0f);
+    context.cameraPosition = glm::vec3(0.0f);
+    if (!mainCamera)
+        return context;
+
     context.view = mainCamera->getViewMatrix();
     context.projection = mainCamera->getProjectionMatrix(aspectRatio);
     context.cameraPosition = mainCamera->getPosition();
@@ -40,6 +43,15 @@ void Scene::render(float aspectRatio) {
         data.outerCutoff = light->getOuterCutoff();
         context.lights.push_back(data);
     }
+
+    return context;
+}
+
+void Scene::render(float aspectRatio) {
+    if (!mainCamera)
+        return;
+
+    RenderContext context = buildRenderContext(aspectRatio);
 
     struct MaterialBatch {
         std::shared_ptr<Material> material;

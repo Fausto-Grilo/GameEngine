@@ -14,6 +14,7 @@
 #include "Renderer/Texture.h"
 #include "Renderer/Material.h"
 #include "Renderer/PBRMaterial.h"
+#include "Renderer/RayTracingMaterial.h"
 #include "Renderer/UnlitMaterial.h"
 #include "Renderer/Mesh.h"
 #include "Renderer/ModelLoader.h"
@@ -178,15 +179,19 @@ int main() {
     const std::string pbrFragmentShaderPath = (assetDirectory / "shaders" / "pbr.fs").string();
     const std::string skyVertexShaderPath = (assetDirectory / "shaders" / "sky.vs").string();
     const std::string skyFragmentShaderPath = (assetDirectory / "shaders" / "sky.fs").string();
+    const std::string rayTracingFragmentShaderPath = (assetDirectory / "shaders" / "raytrace.fs").string();
     Shader lightShader(vertexShaderPath.c_str(), lightFragmentShaderPath.c_str());
     Shader pbrShader(vertexShaderPath.c_str(), pbrFragmentShaderPath.c_str());
     Shader skyShader(skyVertexShaderPath.c_str(), skyFragmentShaderPath.c_str());
-    if (!lightShader.isValid() || !pbrShader.isValid() || !skyShader.isValid()) {
+    Shader rayTracingShader(skyVertexShaderPath.c_str(), rayTracingFragmentShaderPath.c_str());
+    if (!lightShader.isValid() || !pbrShader.isValid() || !skyShader.isValid() ||
+        !rayTracingShader.isValid()) {
         std::cerr << "ERROR::SHADER::INITIALIZATION_FAILED under "
                   << assetDirectory.string() << '\n';
         return -1;
     }
     std::shared_ptr<Material> lightMaterial = std::make_shared<UnlitMaterial>(&lightShader);
+    auto rayTracingMaterial = std::make_shared<RayTracingMaterial>(&rayTracingShader);
     auto cubeModel = std::make_shared<Model>(
         Mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int))
     );
@@ -316,12 +321,19 @@ int main() {
     floatingCube.addComponent<MeshRenderer>(cubeModel, goldMaterial);
     float floatingAngle = 0.0f;
 
+    bool rayTracing = false;
+    bool rWasPressed = false;
+
     while (!glfwWindowShouldClose(window)) {
         const float currentFrame = static_cast<float>(glfwGetTime());
         const float dt = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
         processInput(window, input);
+        const bool rPressed = input.isKeyPressed(GLFW_KEY_R);
+        if (rPressed && !rWasPressed)
+            rayTracing = !rayTracing;
+        rWasPressed = rPressed;
 
         // Animate the two coloured point lights in orbit and the floating cube.
         const float orbit = currentFrame * 0.7f;
@@ -338,20 +350,26 @@ int main() {
         floatingTransform->setPosition(glm::vec3(
             2.3f, 0.55f + 0.08f * std::sin(currentFrame * 1.8f), 2.4f));
 
+        scene1.update(dt);
+
         glClearColor(0.01f, 0.012f, 0.02f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         glDepthMask(GL_FALSE);
         glDisable(GL_DEPTH_TEST);
-        skyShader.use();
+        if (rayTracing) {
+            rayTracingMaterial->bind(scene1.buildRenderContext(windowObj.getAspectRatio()));
+        } else {
+            skyShader.use();
+        }
         glBindVertexArray(skyVao);
         glDrawArrays(GL_TRIANGLES, 0, 3);
         glBindVertexArray(0);
         glEnable(GL_DEPTH_TEST);
         glDepthMask(GL_TRUE);
 
-        scene1.update(dt);
-        scene1.render(windowObj.getAspectRatio());
+        if (!rayTracing)
+            scene1.render(windowObj.getAspectRatio());
 
         glfwSwapBuffers(window);
         glfwPollEvents();

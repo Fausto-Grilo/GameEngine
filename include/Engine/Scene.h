@@ -123,5 +123,7 @@ public:
         }
     }
 
+    RenderContext buildRenderContext(float aspectRatio) const;
+
     void render(float aspectRatio);
 };
