@@ -13,7 +13,7 @@
 #include "Renderer/Shader.h"
 #include "Renderer/Texture.h"
 #include "Renderer/Material.h"
-#include "Renderer/PhongMaterial.h"
+#include "Renderer/PBRMaterial.h"
 #include "Renderer/UnlitMaterial.h"
 #include "Renderer/Mesh.h"
 #include "Renderer/ModelLoader.h"
@@ -29,6 +29,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include <cmath>
 #include <iostream>
 #include <memory>
 #include <cstdint>
@@ -91,7 +92,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     Window& windowObj = Window::getInstance();
-    windowObj.create(800, 600, "My Game");
+    windowObj.create(1280, 720, "My Game");
 
     GLFWwindow* window = windowObj.getNativeWindow();
     if (!window)
@@ -101,6 +102,8 @@ int main() {
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
         return -1;
+
+    glfwSwapInterval(1);
 
     std::filesystem::path assetDirectory;
     try {
@@ -171,89 +174,94 @@ int main() {
     };
 
     const std::string vertexShaderPath = (assetDirectory / "shaders" / "shader.vs").string();
-    const std::string fragmentShaderPath = (assetDirectory / "shaders" / "shader.fs").string();
     const std::string lightFragmentShaderPath = (assetDirectory / "shaders" / "light.fs").string();
-    Shader shader(vertexShaderPath.c_str(), fragmentShaderPath.c_str());
+    const std::string pbrFragmentShaderPath = (assetDirectory / "shaders" / "pbr.fs").string();
+    const std::string skyVertexShaderPath = (assetDirectory / "shaders" / "sky.vs").string();
+    const std::string skyFragmentShaderPath = (assetDirectory / "shaders" / "sky.fs").string();
     Shader lightShader(vertexShaderPath.c_str(), lightFragmentShaderPath.c_str());
-    if (!shader.isValid() || !lightShader.isValid()) {
+    Shader pbrShader(vertexShaderPath.c_str(), pbrFragmentShaderPath.c_str());
+    Shader skyShader(skyVertexShaderPath.c_str(), skyFragmentShaderPath.c_str());
+    if (!lightShader.isValid() || !pbrShader.isValid() || !skyShader.isValid()) {
         std::cerr << "ERROR::SHADER::INITIALIZATION_FAILED under "
                   << assetDirectory.string() << '\n';
         return -1;
     }
-    const std::string diffuseTexturePath = (assetDirectory / "images" / "container2.png").string();
-    const std::string specularTexturePath = (assetDirectory / "images" / "container2_specular.png").string();
-    Texture diffuseTexture(diffuseTexturePath.c_str(), false);
-    Texture specularTexture(specularTexturePath.c_str(), false);
-    if (!diffuseTexture.loaded() || !specularTexture.loaded()) {
-        std::cerr << "ERROR::TEXTURE::INITIALIZATION_FAILED under "
-                  << assetDirectory.string() << '\n';
-        return -1;
-    }
-    std::shared_ptr<Material> material = std::make_shared<PhongMaterial>(
-        &shader,
-        &diffuseTexture,
-        &specularTexture
-    );
     std::shared_ptr<Material> lightMaterial = std::make_shared<UnlitMaterial>(&lightShader);
     auto cubeModel = std::make_shared<Model>(
         Mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int))
     );
 
+    const std::filesystem::path backpackDirectory = assetDirectory / "objects" / "backpack";
+    Texture backpackDiffuse((backpackDirectory / "diffuse.jpg").string().c_str(), true);
+    Texture backpackNormal((backpackDirectory / "normal.png").string().c_str(), false);
+    Texture backpackRoughness((backpackDirectory / "roughness.jpg").string().c_str(), false);
+    Texture backpackAO((backpackDirectory / "ao.jpg").string().c_str(), false);
+    if (!backpackDiffuse.loaded() || !backpackNormal.loaded() ||
+        !backpackRoughness.loaded() || !backpackAO.loaded()) {
+        std::cerr << "ERROR::TEXTURE::BACKPACK_INITIALIZATION_FAILED under "
+                  << backpackDirectory.string() << '\n';
+        return -1;
+    }
+    std::shared_ptr<Material> backpackMaterial = std::make_shared<PBRMaterial>(
+        &pbrShader,
+        &backpackDiffuse,
+        &backpackNormal,
+        &backpackRoughness,
+        &backpackAO,
+        0.0f,
+        1.0f
+    );
+
+    auto makePbr = [&](const glm::vec3& albedo, float metallic, float roughness) {
+        return std::shared_ptr<Material>(std::make_shared<PBRMaterial>(
+            &pbrShader, nullptr, nullptr, nullptr, nullptr, metallic, roughness, albedo));
+    };
+    std::shared_ptr<Material> floorMaterial = makePbr(glm::vec3(0.05f, 0.055f, 0.07f), 0.15f, 0.28f);
+    std::shared_ptr<Material> goldMaterial = makePbr(glm::vec3(1.0f, 0.72f, 0.32f), 1.0f, 0.22f);
+    std::shared_ptr<Material> copperMaterial = makePbr(glm::vec3(0.95f, 0.48f, 0.32f), 1.0f, 0.30f);
+    std::shared_ptr<Material> ceramicMaterial = makePbr(glm::vec3(0.88f, 0.90f, 0.94f), 0.0f, 0.38f);
+    std::shared_ptr<Material> darkMetalMaterial = makePbr(glm::vec3(0.14f, 0.17f, 0.22f), 0.9f, 0.16f);
+
     Scene scene1;
 
-
-    auto model = ModelLoader::load((assetDirectory / "objects" / "backpack" / "backpack.obj").string());
+    auto model = ModelLoader::load((backpackDirectory / "backpack.obj").string());
     if (!model) return -1;
 
-    GameObject& obj = scene1.createGameObject("Model");
-    obj.getComponent<Transform>()->setPosition(glm::vec3(3));
-    obj.getComponent<Transform>()->setScale(glm::vec3(1.0f));
-    obj.addComponent<MeshRenderer>(model, material);
+    GameObject& backpack = scene1.createGameObject("Backpack");
+    Transform* backpackTransform = backpack.getComponent<Transform>();
+    backpackTransform->setScale(glm::vec3(0.5f));
+    backpackTransform->setPosition(glm::vec3(0.0f, -0.58f, 0.47f));
+    backpackTransform->setRotation(glm::vec3(0.0f, 20.0f, 0.0f));
+    backpack.addComponent<MeshRenderer>(model, backpackMaterial);
 
     InputSystem input(window);
 
-
     auto addCube = [&](const char* name, const glm::vec3& position,
-                       const glm::vec3& scale, const glm::vec3& rotation = glm::vec3(0.0f)) {
+                       const glm::vec3& scale, const std::shared_ptr<Material>& cubeMaterial,
+                       const glm::vec3& rotation = glm::vec3(0.0f)) {
         GameObject& cube = scene1.createGameObject(name);
         Transform* cubeTransform = cube.getComponent<Transform>();
         cubeTransform->setPosition(position);
         cubeTransform->setScale(scale);
         cubeTransform->setRotation(rotation);
-        cube.addComponent<MeshRenderer>(cubeModel, material);
+        cube.addComponent<MeshRenderer>(cubeModel, cubeMaterial);
     };
 
-    // Shared surfaces reveal how directional, point, and spot lights combine.
-    addCube("Floor",
-            glm::vec3(0.0f, -1.5f, 0.0f),
-            glm::vec3(8.0f, 0.1f, 8.0f));
-    addCube("Cube Left",    glm::vec3(-2.2f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(-10.0f, 25.0f, 0.0f));
-    addCube("Cube Center",  glm::vec3( 0.0f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(  5.0f, 40.0f, 0.0f));
-    addCube("Cube Right",   glm::vec3( 2.2f, -0.45f, 0.0f), glm::vec3(1.0f), glm::vec3(-10.0f,-25.0f, 0.0f));
-    addCube("Cube Back Left",  glm::vec3(-1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f, 15.0f, 0.0f));
-    addCube("Cube Back Right", glm::vec3( 1.2f, -0.65f, -2.0f), glm::vec3(0.7f), glm::vec3(0.0f,-15.0f, 0.0f));
-
-    std::shared_ptr<PhongMaterial> brightCubeMaterial = std::make_shared<PhongMaterial>(
-        &shader,
-        nullptr,
-        nullptr,
-        glm::vec3(0.15f, 0.08f, 0.03f),
-        64.0f,
-        glm::vec3(1.0f, 0.35f, 0.05f),
-        glm::vec3(1.0f)
-    );
-
-    
+    addCube("Floor", glm::vec3(0.0f, -1.5f, 0.0f), glm::vec3(12.0f, 0.1f, 12.0f), floorMaterial);
+    addCube("Gold Cube", glm::vec3(-1.9f, -0.95f, 0.9f), glm::vec3(1.0f), goldMaterial, glm::vec3(0.0f, 22.0f, 0.0f));
+    addCube("Copper Cube", glm::vec3(1.9f, -0.95f, 0.9f), glm::vec3(1.0f), copperMaterial, glm::vec3(0.0f, -28.0f, 0.0f));
+    addCube("Ceramic Cube", glm::vec3(-1.45f, -1.0f, -1.45f), glm::vec3(0.9f), ceramicMaterial, glm::vec3(0.0f, 36.0f, 0.0f));
+    addCube("Dark Metal Cube", glm::vec3(1.45f, -1.0f, -1.45f), glm::vec3(0.9f), darkMetalMaterial, glm::vec3(0.0f, -16.0f, 0.0f));
 
     auto addLight = [&](const char* name, LightType type,
                         const glm::vec3& position, const glm::vec3& rotation,
                         const glm::vec3& color, float intensity, float range,
-                        float innerCutoff = 12.5f, float outerCutoff = 17.5f) {
+                        float innerCutoff = 12.5f, float outerCutoff = 17.5f) -> Transform* {
         GameObject& lightObject = scene1.createGameObject(name);
         Transform* transform = lightObject.getComponent<Transform>();
         transform->setPosition(position);
         transform->setRotation(rotation);
-        transform->setScale(glm::vec3(0.12f));
+        transform->setScale(glm::vec3(0.07f));
         Light* light = lightObject.addComponent<Light>();
         light->setType(type);
         light->setAmbient(glm::vec3(0.015f));
@@ -263,66 +271,87 @@ int main() {
         light->setRange(range);
         light->setSpotCutoffs(innerCutoff, outerCutoff);
         lightObject.addComponent<MeshRenderer>(cubeModel, lightMaterial);
+        return transform;
     };
 
-    addLight("Blue Directional Light", LightType::Directional,
-             glm::vec3(3.0f, 3.5f, 1.5f), glm::vec3(-45.0f, 45.0f, 0.0f),
-             glm::vec3(0.35f, 0.45f, 1.0f), 0.8f, 50.0f);
-    addLight("Red Point Light", LightType::Point,
-             glm::vec3(-2.2f, 1.3f, 0.8f), glm::vec3(0.0f),
-             glm::vec3(1.0f, 0.22f, 0.12f), 2.2f, 8.0f);
-    addLight("Green Spot Light", LightType::Spot,
-             glm::vec3(1.2f, 3.0f, 2.0f), glm::vec3(-51.0f, 25.0f, 0.0f),
-             glm::vec3(0.2f, 1.0f, 0.35f), 2.5f, 12.0f, 17.0f, 30.0f);
+    addLight("Warm Key Light", LightType::Directional,
+             glm::vec3(4.0f, 5.0f, 3.0f), glm::vec3(-50.0f, 35.0f, 0.0f),
+             glm::vec3(1.0f, 0.94f, 0.86f), 4.0f, 50.0f);
+    addLight("Cool Fill Light", LightType::Directional,
+             glm::vec3(-4.0f, 3.0f, -2.0f), glm::vec3(-25.0f, -130.0f, 0.0f),
+             glm::vec3(0.35f, 0.5f, 1.0f), 1.1f, 50.0f);
+    Transform* warmLightTransform = addLight("Warm Point Light", LightType::Point,
+             glm::vec3(-2.4f, 0.4f, 1.6f), glm::vec3(0.0f),
+             glm::vec3(1.0f, 0.55f, 0.25f), 7.0f, 9.0f);
+    Transform* coolLightTransform = addLight("Cool Point Light", LightType::Point,
+             glm::vec3(2.4f, 0.5f, 1.4f), glm::vec3(0.0f),
+             glm::vec3(0.25f, 0.75f, 1.0f), 6.0f, 9.0f);
+    addLight("Rim Point Light", LightType::Point,
+             glm::vec3(0.0f, 1.8f, -2.6f), glm::vec3(0.0f),
+             glm::vec3(0.55f, 0.35f, 1.0f), 5.0f, 8.0f);
+    addLight("Spot Light", LightType::Spot,
+             glm::vec3(0.0f, 3.8f, 3.0f), glm::vec3(-52.0f, 0.0f, 0.0f),
+             glm::vec3(0.85f, 1.0f, 0.9f), 9.0f, 16.0f, 12.0f, 20.0f);
 
     GameObject& cameraObject = scene1.createGameObject("Main Camera");
-
-    cameraObject.getComponent<Transform>()->setPosition(glm::vec3(0.0f, 1.2f, 6.0f));
+    Transform* cameraTransform = cameraObject.getComponent<Transform>();
+    cameraTransform->setPosition(glm::vec3(0.0f, 2.0f, 7.0f));
+    cameraTransform->setRotation(glm::vec3(-12.0f, 0.0f, 0.0f));
 
     Camera* camera = cameraObject.addComponent<Camera>();
     cameraObject.addComponent<CameraMovement>(input);
 
     scene1.setMainCamera(camera);
 
+    GLuint skyVao = 0;
+    glGenVertexArrays(1, &skyVao);
 
-    float lastFrame = 0.0f;
+    float lastFrame = static_cast<float>(glfwGetTime());
     scene1.start();
 
-    bool done = false;
+    GameObject& floatingCube = scene1.createGameObject("Floating Gold Cube");
+    Transform* floatingTransform = floatingCube.getComponent<Transform>();
+    floatingTransform->setScale(glm::vec3(0.45f));
+    floatingTransform->setPosition(glm::vec3(2.3f, 0.55f, 2.4f));
+    floatingCube.addComponent<MeshRenderer>(cubeModel, goldMaterial);
+    float floatingAngle = 0.0f;
 
     while (!glfwWindowShouldClose(window)) {
-
-
-        float currentFrame = glfwGetTime();
-
-        float dt = currentFrame - lastFrame;
-
+        const float currentFrame = static_cast<float>(glfwGetTime());
+        const float dt = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
         processInput(window, input);
-        glClearColor(0.01f, 0.015f, 0.025f, 1.0f);
+
+        // Animate the two coloured point lights in orbit and the floating cube.
+        const float orbit = currentFrame * 0.7f;
+        warmLightTransform->setPosition(glm::vec3(
+            std::cos(orbit) * 3.0f,
+            0.45f + 0.2f * std::sin(currentFrame * 1.3f),
+            1.2f + std::sin(orbit) * 1.1f));
+        coolLightTransform->setPosition(glm::vec3(
+            -std::cos(orbit) * 3.0f,
+            0.5f + 0.2f * std::cos(currentFrame * 1.1f),
+            1.2f - std::sin(orbit) * 1.1f));
+        floatingAngle += dt * 45.0f;
+        floatingTransform->setRotation(glm::vec3(20.0f, floatingAngle, 15.0f));
+        floatingTransform->setPosition(glm::vec3(
+            2.3f, 0.55f + 0.08f * std::sin(currentFrame * 1.8f), 2.4f));
+
+        glClearColor(0.01f, 0.012f, 0.02f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        for(int i = 0; i < 4; i++){
-            if(i == 3 && !done){
-                GameObject& newCube = scene1.createGameObject("newCube");
-                Transform* newCubeTransform = newCube.getComponent<Transform>();
-                newCubeTransform->setPosition(glm::vec3(3.0f, -0.25f, 1.5f));
-                newCubeTransform->setScale(glm::vec3(1.4f));
-                newCubeTransform->setRotation(glm::vec3(25.0f, 35.0f, 10.0f));
-                newCube.addComponent<MeshRenderer>(cubeModel, brightCubeMaterial);
-
-                done = true;
-            }
-        }
-
-        
+        glDepthMask(GL_FALSE);
+        glDisable(GL_DEPTH_TEST);
+        skyShader.use();
+        glBindVertexArray(skyVao);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+        glBindVertexArray(0);
+        glEnable(GL_DEPTH_TEST);
+        glDepthMask(GL_TRUE);
 
         scene1.update(dt);
         scene1.render(windowObj.getAspectRatio());
-
-
-        
 
         glfwSwapBuffers(window);
         glfwPollEvents();
