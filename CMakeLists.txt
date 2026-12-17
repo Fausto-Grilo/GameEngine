@@ -24,6 +24,23 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glm)
 
+# Assimp (only the importers we need, keeps the build fast)
+set(ASSIMP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_ASSIMP_TOOLS OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
+set(ASSIMP_INSTALL OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_OBJ_IMPORTER ON CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_GLTF_IMPORTER ON CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    assimp
+    GIT_REPOSITORY https://github.com/assimp/assimp.git
+    GIT_TAG        v5.4.3
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(assimp)
+
 # GLAD - use local generated files
 add_library(glad STATIC src/glad/src/glad.c)
 target_include_directories(glad PUBLIC src/glad/include)
@@ -50,6 +67,7 @@ target_link_libraries(GameEngine PRIVATE
     glfw
     glad
     OpenGL::GL
+    assimp::assimp
 )
 
 # Windows-specific: link opengl32
