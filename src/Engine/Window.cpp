@@ -13,9 +13,19 @@ void Window::create(int width, int height, const char* title) {
     this->width = width;
     this->height = height;
 
+    
+
     window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
-    if (!window) { std::cerr << "Failed to create GLFW window\n"; return; }
+    if (!window) {
+        const char* description = nullptr;
+        const int error = glfwGetError(&description);
+        std::cerr << "Failed to create GLFW window";
+        if (error != GLFW_NO_ERROR && description)
+            std::cerr << ": " << description;
+        std::cerr << '\n';
+        return;
+    }
 
     glfwSetWindowUserPointer(window, this);
 
