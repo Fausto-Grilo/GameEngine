@@ -56,6 +56,7 @@ add_executable(GameEngine
     src/Renderer/Shader.cpp
     src/Renderer/Texture.cpp
     src/Renderer/Mesh.cpp
+    src/Renderer/ModelLoader.cpp
     include/utils/images/stb_image.cpp
 )
 

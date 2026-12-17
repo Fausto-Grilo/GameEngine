@@ -16,6 +16,7 @@
 #include "Renderer/PhongMaterial.h"
 #include "Renderer/UnlitMaterial.h"
 #include "Renderer/Mesh.h"
+#include "Renderer/ModelLoader.h"
 #include "Engine/Scene.h"
 #include "OOP/Components/Transform/Transform.h"
 #include "OOP/Components/Camera/CameraMovement.h"
@@ -68,7 +69,6 @@ std::filesystem::path getExecutableDirectory() {
     return std::filesystem::path(std::string(path.data(), length)).parent_path();
 #endif
 }
-
 }
 
 void processInput(GLFWwindow* window, const InputSource& input) {
@@ -195,12 +195,23 @@ int main() {
         &specularTexture
     );
     std::shared_ptr<Material> lightMaterial = std::make_shared<UnlitMaterial>(&lightShader);
-    Mesh mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
-    Mesh lightMesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int));
+    auto cubeModel = std::make_shared<Model>(
+        Mesh(vertices, sizeof(vertices)/sizeof(float), indices, sizeof(indices)/sizeof(unsigned int))
+    );
+
+    Scene scene1;
+
+
+    auto model = ModelLoader::load((assetDirectory / "objects" / "backpack" / "backpack.obj").string());
+    if (!model) return -1;
+
+    GameObject& obj = scene1.createGameObject("Model");
+    obj.getComponent<Transform>()->setPosition(glm::vec3(3));
+    obj.getComponent<Transform>()->setScale(glm::vec3(1.0f));
+    obj.addComponent<MeshRenderer>(model, material);
 
     InputSystem input(window);
 
-    Scene scene1;
 
     auto addCube = [&](const char* name, const glm::vec3& position,
                        const glm::vec3& scale, const glm::vec3& rotation = glm::vec3(0.0f)) {
@@ -209,23 +220,8 @@ int main() {
         cubeTransform->setPosition(position);
         cubeTransform->setScale(scale);
         cubeTransform->setRotation(rotation);
-        cube.addComponent<MeshRenderer>(
-            Mesh(vertices, sizeof(vertices)/sizeof(float),
-                 indices, sizeof(indices)/sizeof(unsigned int)),
-            material
-        );
+        cube.addComponent<MeshRenderer>(cubeModel, material);
     };
-
-    GameObject& cube2 = scene1.createGameObject("Joca");
-        Transform* cubeTransform = cube2.getComponent<Transform>();
-        cubeTransform->setPosition(glm::vec3(3));
-        cubeTransform->setScale(glm::vec3(4));
-        cubeTransform->setRotation(glm::vec3(0));
-        cube2.addComponent<MeshRenderer>(
-            Mesh(vertices, sizeof(vertices)/sizeof(float),
-                 indices, sizeof(indices)/sizeof(unsigned int)),
-            material
-        );
 
     // Shared surfaces reveal how directional, point, and spot lights combine.
     addCube("Floor",
@@ -266,11 +262,7 @@ int main() {
         light->setIntensity(intensity);
         light->setRange(range);
         light->setSpotCutoffs(innerCutoff, outerCutoff);
-        lightObject.addComponent<MeshRenderer>(
-            Mesh(vertices, sizeof(vertices)/sizeof(float),
-                 indices, sizeof(indices)/sizeof(unsigned int)),
-            lightMaterial
-        );
+        lightObject.addComponent<MeshRenderer>(cubeModel, lightMaterial);
     };
 
     addLight("Blue Directional Light", LightType::Directional,
@@ -318,11 +310,7 @@ int main() {
                 newCubeTransform->setPosition(glm::vec3(3.0f, -0.25f, 1.5f));
                 newCubeTransform->setScale(glm::vec3(1.4f));
                 newCubeTransform->setRotation(glm::vec3(25.0f, 35.0f, 10.0f));
-                newCube.addComponent<MeshRenderer>(
-                    Mesh(vertices, sizeof(vertices)/sizeof(float),
-                        indices, sizeof(indices)/sizeof(unsigned int)),
-                    brightCubeMaterial
-                );
+                newCube.addComponent<MeshRenderer>(cubeModel, brightCubeMaterial);
 
                 done = true;
             }

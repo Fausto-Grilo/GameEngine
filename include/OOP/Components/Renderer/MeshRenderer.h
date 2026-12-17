@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Renderer/Mesh.h"
+#include "Renderer/ModelLoader.h"
 #include "Renderer/Material.h"
 #include "OOP/Component.h"
 #include "OOP/Components/Light/Light.h"
@@ -55,20 +55,25 @@ private:
 
 public:
 
-    Mesh mesh;
+    std::shared_ptr<Model> model;
     std::shared_ptr<Material> material;
 
-    MeshRenderer(Mesh mesh, std::shared_ptr<Material> material)
-        : mesh(std::move(mesh)),
+    MeshRenderer(std::shared_ptr<Model> model, std::shared_ptr<Material> material)
+        : model(std::move(model)),
           material(std::move(material)) {}
 
     bool isReady() const {
-        return transform && material && material->getShader() && transformLoc != -1;
+        return model && !model->empty() && transform && material && material->getShader() && transformLoc != -1;
     }
 
     void start() override {
 
         transform = getGameObject()->getComponent<Transform>();
+
+        if (!model || model->empty()) {
+            std::cerr << "MeshRenderer requires a model\n";
+            return;
+        }
 
         if (!material || !material->getShader()) {
             std::cerr << "MeshRenderer requires a material with a shader\n";
@@ -95,7 +100,8 @@ public:
             return;
 
         updateUniforms(context);
-        mesh.draw();
+        for (const Mesh& mesh : model->getMeshes())
+            mesh.draw();
     }
 
     void render(const RenderContext& context) override {
